@@ -46,17 +46,17 @@ const CLIENT_CONFIG = {
   city: "Parsodi, Umred, Maharashtra",
   fullAddress:
     "Bhiwapur Rd, Chichghare Layout, Parsodi, Umred, Maharashtra 441203",
-  // TODO: client ka phone number dalte hi Call, WhatsApp & Save Contact buttons apne aap dikhne lagenge
-  phone: "",
-  cleanPhone: "",
+  phone: "+919822009161",
+  cleanPhone: "919822009161",
   logoUrl: "/logo.png", // /public/logo.png (na ho to monogram dikhega)
   logoInitials: "HL",
   googleReviewUrl:
     "https://search.google.com/local/writereview?placeid=ChIJp7Z-Q5yr1DsRmwgf1GkXRgo",
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Hotel+Lazzat+%26+Family+Restaurant+Parsodi+Umred&destination_place_id=ChIJp7Z-Q5yr1DsRmwgf1GkXRgo",
-  // 8 Quick Actions (Kisi bhi link ko khali "" rakhne par uska button apne aap hide ho jayega)
-  instagramUrl: "https://www.instagram.com/hotel_lazzat_inn?hvrq=MTJyd3lla3o1eXJjdA==",
+  // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | 4 niche: Instagram, Facebook, Website, Google Page)
+  instagramUrl:
+    "",
   facebookUrl: "",
   websiteUrl: "",
   googlePageUrl:
@@ -1108,29 +1108,6 @@ END:VCARD`;
                   <span className="icon-tag">Directions</span>
                 </a>
               )}
-
-              {CLIENT_CONFIG.googlePageUrl?.trim() && (
-                <a
-                  href={CLIENT_CONFIG.googlePageUrl.trim()}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="soft-circle-action"
-                >
-                  <div className="icon-disc">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="1.8"
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                    >
-                      <path d="M20.945 11a9 9 0 1 1-3.284-5.997l-2.655 2.392A5.5 5.5 0 1 0 17.125 14H13v-3h7.945z" />
-                    </svg>
-                  </div>
-                  <span className="icon-tag">Google Page</span>
-                </a>
-              )}
             </div>
 
             <div className="action-row-lower">
@@ -1210,6 +1187,29 @@ END:VCARD`;
                     </svg>
                   </div>
                   <span className="icon-tag">Website</span>
+                </a>
+              )}
+
+              {CLIENT_CONFIG.googlePageUrl?.trim() && (
+                <a
+                  href={CLIENT_CONFIG.googlePageUrl.trim()}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="soft-circle-action"
+                >
+                  <div className="icon-disc">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="1.8"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                    >
+                      <path d="M20.945 11a9 9 0 1 1-3.284-5.997l-2.655 2.392A5.5 5.5 0 1 0 17.125 14H13v-3h7.945z" />
+                    </svg>
+                  </div>
+                  <span className="icon-tag">Google Page</span>
                 </a>
               )}
             </div>
@@ -2581,7 +2581,7 @@ END:VCARD`;
           flex-wrap: nowrap;
           justify-content: center;
           align-items: flex-start;
-          gap: 10px;
+          gap: 6px;
           width: 100%;
         }
 
@@ -2591,7 +2591,7 @@ END:VCARD`;
 
         .soft-circle-action {
           flex: 1 1 0;
-          max-width: 92px;
+          max-width: 88px;
           min-width: 0;
           display: flex;
           flex-direction: column;
