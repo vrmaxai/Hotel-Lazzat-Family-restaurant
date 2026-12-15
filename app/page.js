@@ -56,7 +56,7 @@ const CLIENT_CONFIG = {
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Hotel+Lazzat+%26+Family+Restaurant+Parsodi+Umred&destination_place_id=ChIJp7Z-Q5yr1DsRmwgf1GkXRgo",
   // 8 Quick Actions (Kisi bhi link ko khali "" rakhne par uska button apne aap hide ho jayega)
-  instagramUrl: "",
+  instagramUrl: "https://www.instagram.com/hotel_lazzat_inn?hvrq=MTJyd3lla3o1eXJjdA==",
   facebookUrl: "",
   websiteUrl: "",
   googlePageUrl:
