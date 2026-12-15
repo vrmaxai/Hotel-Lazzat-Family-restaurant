@@ -60,7 +60,7 @@ const CLIENT_CONFIG = {
   facebookUrl: "",
   websiteUrl: "",
   googlePageUrl:
-    "https://www.google.com/maps/place/?q=place_id:ChIJp7Z-Q5yr1DsRmwgf1GkXRgo",
+    "",
   agencyName: "VR Max AI",
   agencyWhatsapp: "918700660097",
   agencyPhoneDisplay: "+91 87006 60097",
