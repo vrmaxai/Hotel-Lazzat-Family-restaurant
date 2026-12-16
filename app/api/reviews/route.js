@@ -146,115 +146,236 @@ const TOPICS = {
 
 // Frontend hotel-lazzat-umred/app/page.js ke exact chip labels (100% synced + strict isolation)
 const CHIPS = {
-  'Mutton & Chicken Biryani': {
-    id: 'chip_biryani',
-    text: 'aromatic, flavourful Mutton Biryani and Chicken Biryani cooked with tender meat and rich spices',
-    must: /biryani|mutton biryani|chicken biryani/i,
+  'Mutton Biryani': {
+    id: 'chip_mutton_biryani',
+    text: 'aromatic, flavourful Mutton Biryani cooked with tender mutton pieces and rich spices',
+    must: /mutton biryani|biryani/i,
     forbid: /patwadi|baingan|baigan|khakas|dadh ka anda|tandoori|mughlai|chatpata/i,
-    strictRule: 'Focus strictly on Mutton Biryani and Chicken Biryani. Do NOT mention Patwadi, Baingan Bharta, Khakas Paneer, Dadh ka Anda, Chicken Tandoori, Mughlai, or Chicken Chatpata.',
+    strictRule: 'Focus strictly on Mutton Biryani. Do NOT mention Patwadi, Baingan Bharta, Khakas Paneer, Dadh ka Anda, Chicken Tandoori, Mughlai, or Chicken Chatpata.',
     personas: [
-      'a biryani lover from Umred who came specifically for Mutton Biryani and Chicken Biryani, enthusiastic and satisfied tone',
-      'a group of friends sharing hot Mutton Biryani and Chicken Biryani at Hotel Lazzat, lively and genuine tone',
+      'a biryani lover from Umred who came specifically for Mutton Biryani at Hotel Lazzat, enthusiastic and satisfied tone',
+      'a group of friends sharing hot Mutton Biryani on Bhiwapur Road Parsodi, lively and genuine tone',
     ],
     buyerLines: [
-      'You ordered Mutton Biryani and Chicken Biryani here.',
-      'You came specifically for hot Mutton Biryani with family and friends.',
+      'You ordered Mutton Biryani here with family and friends.',
+      'You stopped in Parsodi Umred specifically for hot Mutton Biryani.',
     ],
     openers: [
-      'start with ordering Mutton Biryani or Chicken Biryani at Hotel Lazzat',
-      'start with the aroma and rich spice blend of the Mutton Biryani served hot',
-      'start with visiting Parsodi Umred specifically for their Mutton and Chicken Biryani',
+      'start with ordering Mutton Biryani at Hotel Lazzat in Parsodi Umred',
+      'start with the aroma and tender mutton pieces in their Mutton Biryani',
     ],
     middleFlows: [
-      'mention how fragrant the rice was with tender, well-spiced meat pieces in the Mutton Biryani and Chicken Biryani',
-      'highlight the generous portion size and balanced spice that makes their biryani super filling',
+      'mention how fragrant the rice was with juicy, well-spiced mutton pieces and generous portion size in the Mutton Biryani',
     ],
     seoKeywords: [
       'best mutton biryani in Umred',
+      'Hotel Lazzat and Family Restaurant Parsodi',
+      'top biryani and Saoji spot in Parsodi Umred',
+    ],
+  },
+  'Chicken Biryani': {
+    id: 'chip_chicken_biryani',
+    text: 'fragrant, spiced Chicken Biryani served hot with tender chicken pieces',
+    must: /chicken biryani|biryani/i,
+    forbid: /patwadi|baingan|baigan|khakas|dadh ka anda|tandoori|mughlai|chatpata/i,
+    strictRule: 'Focus strictly on Chicken Biryani. Do NOT mention Patwadi, Baingan Bharta, Khakas Paneer, Dadh ka Anda, Chicken Tandoori, Mughlai, or Chicken Chatpata.',
+    personas: [
+      'a biryani fan from Parsodi Umred who loved the aromatic Chicken Biryani served hot, warm and clear tone',
+      'a highway traveller stopping on Bhiwapur Road for a filling plate of Chicken Biryani, crisp and satisfied tone',
+    ],
+    buyerLines: [
+      'You ordered Chicken Biryani here.',
+      'You stopped for a hot plate of Chicken Biryani on Bhiwapur Road.',
+    ],
+    openers: [
+      'start with ordering Chicken Biryani at Hotel Lazzat in Parsodi',
+      'start with how flavourful and well-spiced the Chicken Biryani tasted',
+    ],
+    middleFlows: [
+      'highlight the aromatic rice, tender spiced chicken and generous serving of Chicken Biryani served piping hot',
+    ],
+    seoKeywords: [
       'chicken biryani and mutton sabji in Parsodi Umred',
       'Hotel Lazzat and Family Restaurant Parsodi',
       'top biryani and Saoji spot in Parsodi Umred',
     ],
   },
-  'Gavrani Saoji & Mutton Sabji': {
-    id: 'chip_saoji_mutton',
-    text: 'authentic spicy Gavrani Chicken Saoji, rich Mutton Sabji and flavourful Khima Kaleji',
-    must: /saoji|gavrani|mutton sabji|khima|khema|kaleji/i,
-    forbid: /khakas|patwadi|baingan|baigan|dadh ka anda|mughlai|tandoori/i,
-    strictRule: 'Focus strictly on Gavrani Chicken Saoji, Mutton Sabji and Khima Kaleji. Do NOT mention Khakas Paneer, Patwadi, Baingan Bharta, Dadh ka Anda, Mughlai, or Tandoori.',
+  'Gavrani Saoji': {
+    id: 'chip_gavrani_saoji',
+    text: 'authentic spicy Gavrani Chicken Saoji cooked in bold Vidarbha Saoji masala',
+    must: /saoji|gavrani/i,
+    forbid: /khakas|patwadi|baingan|baigan|dadh ka anda|mughlai|tandoori|biryani/i,
+    strictRule: 'Focus strictly on Gavrani Chicken Saoji. Do NOT mention Khakas Paneer, Patwadi, Baingan Bharta, Dadh ka Anda, Mughlai, Tandoori, or Biryani.',
     personas: [
-      'a Vidarbha spice lover from Umred / Nagpur side who came for authentic Gavrani Chicken Saoji and Mutton Sabji, heartfelt and impressed tone',
-      'a family diner enjoying hot Gavrani Chicken Saoji, Mutton Sabji and Khima Kaleji, warm and appreciative tone',
+      'a Vidarbha spice lover from Umred / Nagpur side who came for authentic Gavrani Chicken Saoji, heartfelt and impressed tone',
+      'a diner enjoying hot Gavrani Chicken Saoji with Jawari Bhakri on Bhiwapur Road, warm and appreciative tone',
     ],
     buyerLines: [
-      'You ordered Gavrani Chicken Saoji and Khima Kaleji.',
-      'You had Mutton Sabji and Gavrani Chicken Saoji with hot Jawari Bhakri.',
+      'You ordered authentic Gavrani Chicken Saoji here.',
+      'You had spicy Gavrani Chicken Saoji with hot Jawari Bhakri.',
     ],
     openers: [
-      'start with craving authentic Gavrani Chicken Saoji or Mutton Sabji in Umred',
-      'start with the bold Vidarbha Saoji masala flavour and Khima Kaleji at Hotel Lazzat',
-      'start with ordering Gavrani Chicken Saoji and Mutton Sabji with fresh Jawari Bhakri',
+      'start with craving authentic Gavrani Chicken Saoji in Umred',
+      'start with the bold Vidarbha Saoji masala kick in their Gavrani Chicken Saoji',
     ],
     middleFlows: [
-      'highlight the authentic Vidarbha Saoji spice kick, tender Gavrani chicken, rich Mutton Sabji and well-cooked Khima Kaleji',
-      'mention pairing hot Jawari Bhakri or Kankicha Bhat rice with Mutton Sabji and Gavrani Chicken Saoji for a deeply satisfying meal',
+      'highlight the authentic Vidarbha Saoji spice kick and tender Gavrani chicken cooked in rich gravy',
     ],
     seoKeywords: [
       'best Gavrani Chicken Saoji in Umred Maharashtra',
       'authentic Saoji restaurant in Umred 441203',
-      'chicken biryani and mutton sabji in Parsodi Umred',
       'best non veg dhaba in Umred Maharashtra',
     ],
   },
-  'Tandoori, Mughlai & Chatpata': {
-    id: 'chip_tandoori_mughlai',
-    text: 'smoky Chicken Tandoori, rich Mughlai gravy and zesty Chicken Chatpata',
-    must: /tandoori|mughlai|mughalai|chatpata/i,
-    forbid: /patwadi|baingan|baigan|khakas|dadh ka anda|kankicha|saoji/i,
-    strictRule: 'Focus strictly on Chicken Tandoori, Mughlai and Chicken Chatpata. Do NOT mention Patwadi, Baingan Bharta, Khakas Paneer, Dadh ka Anda, Kankicha Bhat, or Saoji.',
+  'Mutton Sabji': {
+    id: 'chip_mutton_sabji',
+    text: 'rich, slow-cooked Mutton Sabji with authentic Vidarbha spices and tender mutton',
+    must: /mutton sabji|mutton/i,
+    forbid: /khakas|patwadi|baingan|baigan|dadh ka anda|tandoori|mughlai|chatpata/i,
+    strictRule: 'Focus strictly on Mutton Sabji (may mention pairing with Jawari Bhakri or Kankicha Bhat rice). Do NOT mention Khakas Paneer, Patwadi, Baingan Bharta, Dadh ka Anda, Tandoori, Mughlai, or Chatpata.',
     personas: [
-      'a group of friends hanging out over smoky Chicken Tandoori, Chicken Chatpata and Mughlai, upbeat and casual tone',
-      'a diner from Umred who loved the juicy Chicken Tandoori and rich Mughlai flavour cooked with Amul Butter, satisfied tone',
+      'a family diner in Parsodi Umred who ordered Mutton Sabji with Jawari Bhakri, deeply satisfied with the tender meat and gravy',
+      'a non-veg foodie stopping on Bhiwapur Road for hot Mutton Sabji and Kankicha Bhat rice, genuine tone',
     ],
     buyerLines: [
-      'You ordered Chicken Tandoori and Chicken Chatpata with friends.',
-      'You tried their smoky Chicken Tandoori and rich Mughlai dish.',
+      'You ordered Mutton Sabji with fresh Jawari Bhakri.',
+      'You had rich Mutton Sabji and Kankicha Bhat rice with family.',
     ],
     openers: [
-      'start with ordering Chicken Tandoori, Mughlai or Chicken Chatpata at Hotel Lazzat',
-      'start with how smoky and juicy the Chicken Tandoori came out',
-      'start with trying Chicken Chatpata and rich Mughlai gravy with friends',
+      'start with ordering Mutton Sabji at Hotel Lazzat in Parsodi Umred',
+      'start with how tender and flavourful the Mutton Sabji gravy tasted',
     ],
     middleFlows: [
-      'highlight the smoky char and juicy marination on the Chicken Tandoori alongside zesty Chicken Chatpata and creamy Mughlai',
+      'highlight the slow-cooked tenderness of the mutton and rich Vidarbha masala in the Mutton Sabji paired with hot bhakri or rice',
+    ],
+    seoKeywords: [
+      'chicken biryani and mutton sabji in Parsodi Umred',
+      'best non veg dhaba in Umred Maharashtra',
+      'Hotel Lazzat and Family Restaurant Parsodi',
+    ],
+  },
+  'Khima Kaleji': {
+    id: 'chip_khima_kaleji',
+    text: 'spicy, rich Khima Kaleji cooked cleanly with bold dhaba-style spices',
+    must: /khima|khema|kaleji/i,
+    forbid: /khakas|patwadi|baingan|baigan|dadh ka anda|tandoori|mughlai|biryani/i,
+    strictRule: 'Focus strictly on Khima Kaleji. Do NOT mention Khakas Paneer, Patwadi, Baingan Bharta, Dadh ka Anda, Tandoori, Mughlai, or Biryani.',
+    personas: [
+      'a dhaba food lover in Umred who came specifically for spicy Khima Kaleji, enthusiastic and genuine tone',
+      'a regular diner on Bhiwapur Road who loves pairing hot Khima Kaleji with fresh bhakri, satisfied tone',
+    ],
+    buyerLines: [
+      'You ordered spicy Khima Kaleji here.',
+      'You had Khima Kaleji with hot Jawari Bhakri at Hotel Lazzat.',
+    ],
+    openers: [
+      'start with ordering Khima Kaleji at Hotel Lazzat in Parsodi',
+      'start with how well-cooked and flavourful their spicy Khima Kaleji tasted',
+    ],
+    middleFlows: [
+      'mention how cleanly prepared, rich and aromatic the Khima Kaleji was with authentic dhaba masala',
     ],
     seoKeywords: [
       'Khima Kaleji and Chicken Tandoori in Umred',
+      'best non veg dhaba in Umred Maharashtra',
+      'Hotel Lazzat and Family Restaurant Parsodi',
+    ],
+  },
+  'Chicken Tandoori': {
+    id: 'chip_chicken_tandoori',
+    text: 'smoky, juicy Chicken Tandoori freshly roasted with rich spices and butter finish',
+    must: /tandoori|chicken tandoori/i,
+    forbid: /patwadi|baingan|baigan|khakas|dadh ka anda|kankicha|saoji|biryani/i,
+    strictRule: 'Focus strictly on Chicken Tandoori. Do NOT mention Patwadi, Baingan Bharta, Khakas Paneer, Dadh ka Anda, Kankicha Bhat, Saoji, or Biryani.',
+    personas: [
+      'a group of friends in Umred hanging out over smoky Chicken Tandoori, upbeat and casual tone',
+      'a diner stopping on Bhiwapur Road who loved the juicy, freshly charred Chicken Tandoori, satisfied tone',
+    ],
+    buyerLines: [
+      'You ordered hot Chicken Tandoori with friends.',
+      'You tried their smoky Chicken Tandoori here.',
+    ],
+    openers: [
+      'start with ordering Chicken Tandoori at Hotel Lazzat in Parsodi',
+      'start with how smoky, juicy and well-marinated the Chicken Tandoori came out',
+    ],
+    middleFlows: [
+      'highlight the crisp smoky char, tender juicy meat and rich Amul Butter touch on the Chicken Tandoori',
+    ],
+    seoKeywords: [
+      'Khima Kaleji and Chicken Tandoori in Umred',
+      'Hotel Lazzat and Family Restaurant Parsodi',
+      'best family restaurant on Bhiwapur Road Parsodi',
+    ],
+  },
+  'Chicken Chatpata': {
+    id: 'chip_chicken_chatpata',
+    text: 'zesty, tangy Chicken Chatpata bursting with lively masala flavours',
+    must: /chatpata|chicken chatpata/i,
+    forbid: /patwadi|baingan|baigan|khakas|dadh ka anda|kankicha|saoji|biryani/i,
+    strictRule: 'Focus strictly on Chicken Chatpata. Do NOT mention Patwadi, Baingan Bharta, Khakas Paneer, Dadh ka Anda, Kankicha Bhat, Saoji, or Biryani.',
+    personas: [
+      'a foodie with friends in Parsodi Umred who loved the tangy, spicy kick of Chicken Chatpata, lively and natural tone',
+    ],
+    buyerLines: [
+      'You ordered Chicken Chatpata with friends here.',
+    ],
+    openers: [
+      'start with trying Chicken Chatpata at Hotel Lazzat in Parsodi Umred',
+      'start with the tangy, chatpata masala taste of their Chicken Chatpata',
+    ],
+    middleFlows: [
+      'describe how flavourful, juicy and well-balanced the zesty masala in Chicken Chatpata tasted',
+    ],
+    seoKeywords: [
+      'Chicken Chatpata and Mughlai in Parsodi Umred',
+      'Hotel Lazzat and Family Restaurant Parsodi',
+      'best non veg dhaba in Umred Maharashtra',
+    ],
+  },
+  'Mughlai': {
+    id: 'chip_mughlai',
+    text: 'rich, creamy Mughlai dish cooked with aromatic spices and Amul Butter',
+    must: /mughlai|mughalai/i,
+    forbid: /patwadi|baingan|baigan|khakas|dadh ka anda|kankicha|saoji|biryani/i,
+    strictRule: 'Focus strictly on their Mughlai dish. Do NOT mention Patwadi, Baingan Bharta, Khakas Paneer, Dadh ka Anda, Kankicha Bhat, Saoji, or Biryani.',
+    personas: [
+      'a family diner in Umred who loved the rich, creamy Mughlai gravy cooked with Amul Butter, warm and appreciative tone',
+    ],
+    buyerLines: [
+      'You ordered their rich Mughlai dish for dinner here.',
+    ],
+    openers: [
+      'start with ordering the rich Mughlai dish at Hotel Lazzat',
+      'start with how creamy and aromatic the Mughlai gravy tasted',
+    ],
+    middleFlows: [
+      'highlight the velvety texture, balanced spices and genuine Amul Butter richness in their Mughlai gravy',
+    ],
+    seoKeywords: [
       'Chicken Chatpata and Mughlai in Parsodi Umred',
       'Hotel Lazzat and Family Restaurant Parsodi',
       'best family restaurant on Bhiwapur Road Parsodi',
     ],
   },
-  'Jawari Bhakri & Kankicha Bhat': {
-    id: 'chip_bhakri_bhat',
-    text: 'fresh rustic Jawari chi Bhakri (Jawari Bhakar) and comforting Kankicha Bhat (traditional rice)',
-    must: /bhakri|bhakar|jawari|kankicha|bhat|rice/i,
-    forbid: /dadh ka anda|tandoori|mughlai|chatpata/i,
-    strictRule: 'Focus strictly on Jawari chi Bhakri (Jawari Bhakar) and Kankicha Bhat (traditional rice). Make sure Kankicha Bhat is clearly treated as traditional rice. Do NOT mention Dadh ka Anda, Tandoori, Mughlai, or Chatpata.',
+  'Jawari Bhakri': {
+    id: 'chip_jawari_bhakri',
+    text: 'fresh, hot hand-patted Jawari chi Bhakri (Jawari Bhakar) with authentic rustic taste',
+    must: /bhakri|bhakar|jawari/i,
+    forbid: /dadh ka anda|tandoori|mughlai|chatpata|biryani/i,
+    strictRule: 'Focus strictly on fresh Jawari chi Bhakri (Jawari Bhakar). Do NOT mention Dadh ka Anda, Tandoori, Mughlai, Chatpata, or Biryani.',
     personas: [
-      'a traditional Vidarbha food lover thrilled to get fresh Jawari Bhakri and comforting Kankicha Bhat rice in Parsodi Umred, warm and nostalgic tone',
-      'a family diner pairing hot Jawari chi Bhakri and Kankicha Bhat rice with spicy gravies, genuinely pleased tone',
+      'a traditional Vidarbha food lover thrilled to get hot, fresh Jawari Bhakri in Parsodi Umred, warm and nostalgic tone',
     ],
     buyerLines: [
-      'You ordered fresh Jawari Bhakri and Kankicha Bhat (traditional rice) here.',
-      'You enjoyed hot Jawari chi Bhakri and Kankicha Bhat rice with your meal.',
+      'You ordered fresh hot Jawari Bhakri with your meal here.',
     ],
     openers: [
-      'start with how fresh and authentic the Jawari Bhakri and Kankicha Bhat rice tasted at Hotel Lazzat',
-      'start with being so happy to find traditional Jawari chi Bhakri and Kankicha Bhat on Bhiwapur Road',
+      'start with how fresh and soft the Jawari Bhakri was served at Hotel Lazzat',
+      'start with being so happy to find authentic hand-patted Jawari chi Bhakri on Bhiwapur Road',
     ],
     middleFlows: [
-      'highlight the soft, hand-patted Jawari Bhakri and comforting Kankicha Bhat rice that tasted just like home and paired wonderfully with spicy Vidarbha curries',
+      'highlight how hot, soft and homestyle the Jawari Bhakri tasted alongside spicy Vidarbha gravies',
     ],
     seoKeywords: [
       'Jawari Bhakri and Kankicha Bhat in Umred',
@@ -262,26 +383,49 @@ const CHIPS = {
       'best family restaurant on Bhiwapur Road Parsodi',
     ],
   },
-  'Patwadi & Baingan Bharta': {
-    id: 'chip_patwadi_bharta',
-    text: 'classic Vidarbha Patwadi and smoky, rustic Baingan Bharta',
-    must: /patwadi|patodi|baingan|baigan|bharta/i,
-    forbid: /chicken|mutton|kaleji|anda|tandoori|mughlai|biryani/i,
-    strictRule: 'Focus strictly on pure-veg traditional Vidarbha dishes: Patwadi and Baingan Bharta (may mention pairing with Jawari Bhakri or Kankicha Bhat rice). NEVER mention chicken, mutton, egg, or biryani.',
+  'Kankicha Bhat': {
+    id: 'chip_kankicha_bhat',
+    text: 'comforting traditional Kankicha Bhat (authentic Vidarbha rice dish) served hot and fresh',
+    must: /kankicha|bhat|rice/i,
+    forbid: /dadh ka anda|tandoori|mughlai|chatpata|biryani/i,
+    strictRule: 'Focus strictly on Kankicha Bhat (clearly treat it as a traditional rustic rice dish). Do NOT mention Dadh ka Anda, Tandoori, Mughlai, Chatpata, or Biryani.',
     personas: [
-      'a vegetarian family diner in Umred who loved the authentic Vidarbha Patwadi and smoky Baingan Bharta with Jawari Bhakri, warm and impressed tone',
-      'a local foodie craving rustic Baingan Bharta and homestyle Patwadi on Bhiwapur Road, sincere and happy tone',
+      'a Vidarbha food lover happy to find authentic Kankicha Bhat rice served warm in Parsodi Umred, nostalgic and satisfied tone',
     ],
     buyerLines: [
-      'You ordered traditional Patwadi and smoky Baingan Bharta with Jawari Bhakri.',
-      'You enjoyed homestyle Vidarbha Patwadi and Baingan Bharta here.',
+      'You ordered traditional Kankicha Bhat (rice) with your meal here.',
     ],
     openers: [
-      'start with ordering authentic Vidarbha Patwadi and Baingan Bharta at Hotel Lazzat',
-      'start with the smoky rustic flavour of their Baingan Bharta and homestyle Patwadi',
+      'start with enjoying traditional Kankicha Bhat rice at Hotel Lazzat in Parsodi',
+      'start with how comforting and homestyle the Kankicha Bhat rice tasted',
     ],
     middleFlows: [
-      'highlight the authentic smoky taste of the Baingan Bharta and rich traditional masala of Patwadi paired with hot Jawari Bhakri or Kankicha Bhat rice',
+      'mention how rarely you find authentic Kankicha Bhat rice at highway restaurants and how nicely it paired with their gravies',
+    ],
+    seoKeywords: [
+      'Jawari Bhakri and Kankicha Bhat in Umred',
+      'Hotel Lazzat and Family Restaurant Parsodi',
+      'family dining restaurant in Chichghare Layout Parsodi',
+    ],
+  },
+  'Baingan Bharta': {
+    id: 'chip_baingan_bharta',
+    text: 'smoky, rustic Baingan Bharta cooked in authentic Vidarbha dhaba style',
+    must: /baingan|baigan|bharta/i,
+    forbid: /chicken|mutton|kaleji|anda|tandoori|mughlai|biryani/i,
+    strictRule: 'Focus strictly on pure-veg smoky Baingan Bharta (may mention pairing with Jawari Bhakri). NEVER mention chicken, mutton, egg, or biryani.',
+    personas: [
+      'a vegetarian diner in Umred who loved the smoky, rustic flavour of Baingan Bharta with Jawari Bhakri, warm and impressed tone',
+    ],
+    buyerLines: [
+      'You ordered smoky Baingan Bharta with hot Jawari Bhakri here.',
+    ],
+    openers: [
+      'start with the smoky rustic taste of Baingan Bharta at Hotel Lazzat',
+      'start with ordering authentic dhaba-style Baingan Bharta in Parsodi Umred',
+    ],
+    middleFlows: [
+      'highlight the genuine roasted smokiness and balanced spices of their Baingan Bharta served piping hot with bhakri',
     ],
     seoKeywords: [
       'Patwadi and Baingan Bharta in Parsodi Umred',
@@ -289,26 +433,49 @@ const CHIPS = {
       'family dining restaurant in Chichghare Layout Parsodi',
     ],
   },
-  'Homemade & Khakas Paneer': {
-    id: 'chip_paneer',
-    text: 'signature Khakas Paneer made with fresh homemade (ghar ka bana hua) paneer and rich Amul Butter',
-    must: /khakas|paneer|homemade|ghar|amul butter|butter/i,
-    forbid: /chicken|mutton|kaleji|anda|biryani|tandoori/i,
-    strictRule: 'Focus strictly on Khakas Paneer, fresh homemade (ghar ka bana hua) paneer and pure Amul Butter richness. NEVER mention chicken, mutton, egg, or non-veg dishes.',
+  'Patwadi': {
+    id: 'chip_patwadi',
+    text: 'classic Vidarbha homestyle Patwadi cooked with authentic traditional spices',
+    must: /patwadi|patodi/i,
+    forbid: /chicken|mutton|kaleji|anda|tandoori|mughlai|biryani/i,
+    strictRule: 'Focus strictly on pure-veg traditional Vidarbha Patwadi (may mention pairing with Jawari Bhakri or Kankicha Bhat rice). NEVER mention chicken, mutton, egg, or biryani.',
     personas: [
-      'a vegetarian diner in Umred impressed by how soft the homemade paneer tasted in Khakas Paneer cooked with Amul Butter, warm and genuine tone',
-      'a family dining in Parsodi who loved the fresh ghar-ka-bana paneer and rich Amul Butter flavour in Khakas Paneer',
+      'a vegetarian family diner from Umred thrilled to get authentic Vidarbha Patwadi on Bhiwapur Road, warm and appreciative tone',
     ],
     buyerLines: [
-      'You ordered Khakas Paneer made with fresh homemade paneer and Amul Butter.',
-      'You loved how soft and fresh their house-made paneer tasted in Khakas Paneer.',
+      'You ordered authentic Vidarbha Patwadi with Jawari Bhakri here.',
     ],
     openers: [
-      'start with trying Khakas Paneer made with fresh homemade paneer at Hotel Lazzat',
-      'start with how soft and fresh the homemade paneer felt compared to usual restaurant paneer',
+      'start with ordering traditional Vidarbha Patwadi at Hotel Lazzat',
+      'start with how authentic and homestyle their Patwadi tasted',
     ],
     middleFlows: [
-      'highlight the creamy richness of genuine Amul Butter and the melt-in-mouth softness of their fresh homemade paneer in Khakas Paneer',
+      'highlight the rich traditional Vidarbha rassa and soft Patwadi pieces that tasted just like home cooking',
+    ],
+    seoKeywords: [
+      'Patwadi and Baingan Bharta in Parsodi Umred',
+      'Hotel Lazzat and Family Restaurant Parsodi',
+      'best family restaurant on Bhiwapur Road Parsodi',
+    ],
+  },
+  'Khakas Paneer': {
+    id: 'chip_khakas_paneer',
+    text: 'signature Khakas Paneer prepared with fresh homemade paneer and pure Amul Butter',
+    must: /khakas|paneer/i,
+    forbid: /chicken|mutton|kaleji|anda|biryani|tandoori/i,
+    strictRule: 'Focus strictly on Khakas Paneer (made with fresh homemade paneer and Amul Butter). NEVER mention chicken, mutton, egg, or non-veg dishes.',
+    personas: [
+      'a vegetarian diner in Umred who loved the rich taste and soft homemade paneer in Khakas Paneer, warm and genuine tone',
+    ],
+    buyerLines: [
+      'You ordered their special Khakas Paneer with family here.',
+    ],
+    openers: [
+      'start with trying signature Khakas Paneer at Hotel Lazzat in Parsodi',
+      'start with how soft and flavourful the Khakas Paneer tasted',
+    ],
+    middleFlows: [
+      'highlight the rich Amul Butter gravy and melt-in-mouth fresh homemade paneer in their Khakas Paneer',
     ],
     seoKeywords: [
       'Khakas Paneer and homemade paneer in Umred',
@@ -343,20 +510,35 @@ const CHIPS = {
       'late night dhaba on Bhiwapur Road Umred',
     ],
   },
-  'Amul Butter & Fresh Quality': {
-    id: 'chip_amul_quality',
-    text: 'pure Amul Butter cooking and fresh homemade paneer quality across the menu',
-    must: /amul|butter|homemade|ghar|paneer|pure|fresh|quality|genuine/i,
+  'Homemade Paneer': {
+    id: 'chip_homemade_paneer',
+    text: 'fresh, soft homemade (ghar ka bana hua) paneer prepared in-house instead of rubbery store-bought paneer',
+    must: /homemade|ghar|paneer|fresh|soft/i,
+    forbid: /chicken|mutton|kaleji|anda|biryani|tandoori/i,
+    strictRule: 'Focus strictly on their fresh homemade (ghar ka bana hua) paneer quality (may mention Khakas Paneer). NEVER mention chicken, mutton, egg, or non-veg dishes.',
+    personas: [
+      'a vegetarian family diner who could immediately taste the difference of fresh ghar-ka-bana homemade paneer at Hotel Lazzat, impressed and warm tone',
+    ],
+    buyerLines: [
+      'You loved how fresh and soft their homemade paneer tasted here.',
+    ],
+    openers: [
+      'start with how noticeably soft and fresh the homemade paneer tastes at Hotel Lazzat',
+      'start with appreciating that they serve genuine ghar-ka-bana paneer in Parsodi Umred',
+    ],
+    middleFlows: [
+      'highlight how melt-in-mouth and pure their fresh house-made paneer feels compared to chewy store-bought paneer',
+    ],
+    seoKeywords: [
+      'Khakas Paneer and homemade paneer in Umred',
+      'Amul butter and homemade paneer dishes in Umred',
+      'Hotel Lazzat and Family Restaurant Parsodi',
+    ],
   },
-  'Open 24 Hours': {
-    id: 'chip_24_hours',
-    text: 'dependable 24-hour open restaurant and dhaba service on Bhiwapur Road, Parsodi, Umred',
-    must: /24|24 hours|24x7|late night|midnight|night|anytime|open|hours/i,
-  },
-  'Parsodi Umred': {
-    id: 'chip_location',
-    text: 'easy-to-reach location on Bhiwapur Road, Chichghare Layout, Parsodi, Umred, Maharashtra',
-    must: /parsodi|umred|bhiwapur|chichghare|maharashtra|nagpur|location|road|dhaba/i,
+  'Amul Butter': {
+    id: 'chip_amul_butter',
+    text: 'pure Amul Butter cooking that gives genuine richness and clean taste across the menu',
+    must: /amul|butter|pure|rich|quality|genuine/i,
   },
 };
 
