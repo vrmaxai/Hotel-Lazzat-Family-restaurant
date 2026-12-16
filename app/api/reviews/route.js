@@ -19,80 +19,52 @@ const RECENT_WINDOW = 25;               // Lagatar 25-50 reviews me pattern repe
    Verified Address: Bhiwapur Rd, Chichghare Layout, Parsodi, Umred,
                      Maharashtra 441203
    Place ID: ChIJp7Z-Q5yr1DsRmwgf1GkXRgo | Open 24 Hours | Established ~2010
-   100% Menu-Matched Categories from Official Menu Card:
-   1. Biryani & Kafsa:
-      - Mutton Lazzat Special Biryani, Kafsa Biryani (Full/Half),
-        Mutton Biryani, Chicken Biryani, Egg Biryani, Veg Biryani, Veg Pulav
-   2. Chicken (Gavrani & Boiler) & Handi:
-      - Chicken Saoji (Gavrani), Chicken Curry (Gavrani), Chicken Fry (Gavrani),
-        Chicken Handi (Gavrani), Butter Chicken Handi, Butter Chicken,
-        Chicken RaRa (with Khima), Chicken Kolhapuri, Chicken Dhaba,
-        Chicken Afghani, Chicken Muglai, Chicken Hyderabadi, Chicken Maharaja,
-        Dum Ka Chicken, Lazzat Chicken Special, Lachha Chicken, Lababdar Chicken, L. Dry Tadka
-   3. Mutton Specials & Handi:
-      - Mutton Saoji, Mutton Curry, Mutton Fry, Mutton Handi (Full/Half),
-        Mutton RaRa (with Khima), Mutton Kolhapuri, Mutton Dhaba, Mutton Afghani,
-        Mutton Muglai, Mutton Hyderabadi, Mutton Maharaja, Rani Mutton,
-        Methi Mutton Masala, Dum Ka Mutton, Khima Kaleji, Lazzat Special,
-        Mix Mutton, Mutton Dry Tadka, Mutton Bahubali, Lachha Mutton
-   4. Tandoor & Chinese Starters:
-      - Tandoor: Tandoori Chicken, Chicken Kabab (Boti), Chicken Tikka,
-        Chicken Malai Tikka, Chicken Lollipop, Chicken Garlic Tikka,
-        Chicken Pahadi Tikka, Paneer Tikka, Harabhara Kabab
-      - Chinese: Veg Manchurian, Crispy Veg, Chilli Paneer, Paneer Pakoda,
-        Chicken Manchurian, Chilli Chicken Boneless, Chicken 65, Chicken 69,
-        Chicken Chatpata, Chicken Albuca
-   5. Paneer, Mushroom, Veg & Dal:
-      - Paneer: Lazzat Paneer, Lazzat Kolhapuri Paneer, Paneer Angara,
-        Paneer Butter Masala, Paneer Tikka Masala, Paneer Kolhapuri,
-        Kadhai Paneer, Shahi Paneer, Paneer Maharaja, Paneer Afghani,
-        Lachha Paneer, Paneer Kofta, Palak Paneer, Paneer Bhurji
-      - Mushroom: Mushroom Masala, Mushroom Butter Masala, Mushroom Kolhapuri,
-        Kadhai Mushroom, Shahi Mushroom, Mushroom Tikka Masala, Mushroom Afghani
-      - Veg & Dal: Veg Handi, Kaju Curry, Sev Bhaji, Veg Khima, Veg Jaipuri,
-        Malai Kofta, Veg Makkhanwala, Alu Dum Kashmiri, Navaratna Korma,
-        Garden Veg, Dal Fry, Dal Tadka, Dal Butter, Jira Dal
-   6. Banvai (1Kg Custom / Bulk Cooking):
-      - Mutton Biryani Banvai (1Kg), Chicken Biryani Banvai (1Kg),
-        Mutton Sabji Banvai, Chicken Sabji Banvai, Fish Banvai
-   7. Egg, Roti, Rice & Papad:
-      - Egg Curry, Egg Bhurji Curry, Egg Masala, Egg Pakoda, Egg Omelette
-      - Tawa Roti, Tandoori Roti, Tandoori Butter Roti, Plain/Garlic/Butter Naan,
-        Lachha Paratha, Jeera Rice, Jeera Lasun Rice, Masala Rice, Veg/Chicken Fried Rice, Masala Papad
+   100% Verified Updated Menu List:
+   1. Biryani Specials:
+      - Mutton Biryani & Chicken Biryani
+   2. Authentic Saoji, Mutton & Non-Veg Mains:
+      - Gavrani Chicken Saoji, Mutton Sabji, Khima Kaleji,
+        Chicken Chatpata, Mughlai & Chicken Tandoori
+   3. Traditional Vidarbha & Rustic Specials:
+      - Jawari chi Bhakri (Jawari Bhakar), Kankicha Bhat (traditional rice),
+        Baingan Bharta, Patwadi (Vidarbha Patodi) & Dadh ka Anda
+   4. Homemade Paneer & Pure Amul Butter Quality:
+      - Khakas Paneer prepared with fresh homemade (ghar ka bana hua) paneer
+      - Rich cooking using genuine Amul Butter
    ===================================================================== */
 const OWNER_NAME = process.env.OWNER_NAME || 'Hotel Lazzat team';
 const SHOP_WORD = 'family restaurant and dhaba';
-const PRODUCT_WORD = 'Biryani, Kafsa Biryani, Saoji & Gavrani dishes, Mutton/Chicken Handi, Tandoor & Chinese starters, Paneer/Veg curries or Banvai orders';
+const PRODUCT_WORD = 'Mutton Biryani, Chicken Biryani, Gavrani Chicken Saoji, Mutton Sabji, Khima Kaleji, Chicken Tandoori, Mughlai, Chicken Chatpata, Jawari Bhakri, Kankicha Bhat, Baingan Bharta, Patwadi, Khakas Paneer or Dadh ka Anda';
 
-// Exact Menu Dish groups (MODEL_SERIES):
+// Exact Updated Menu Dish groups (MODEL_SERIES):
 const MODEL_SERIES = [
-  { n: 'biryani|kafsa|mutton biryani|chicken biryani|lazzat special biryani',          w: 10, variants: [['Mutton Lazzat Special Biryani', 5], ['Kafsa Biryani', 5], ['Chicken Biryani', 4]] },
-  { n: 'saoji|gavrani|chicken saoji|mutton saoji|gavrani chicken',                     w: 10, variants: [['Chicken Saoji (Gavrani)', 5], ['Mutton Saoji', 5], ['Chicken Fry (Gavrani)', 3]] },
-  { n: 'handi|bahubali|rara|khima kaleji|lazzat chicken|butter chicken handi',         w: 9,  variants: [['Mutton Handi', 4], ['Chicken Handi (Gavrani)', 4], ['Mutton Bahubali', 3], ['Lazzat Chicken Special', 3]] },
-  { n: 'tandoori|tikka|kabab|lollipop|manchurian|chilli chicken|chicken 65|crispy',    w: 9,  variants: [['Tandoori Chicken & Pahadi Tikka', 4], ['Chicken Malai Tikka & Lollipop', 4], ['Chilli Chicken & Chicken 65', 3]] },
-  { n: 'paneer|mushroom|veg handi|kaju curry|sev bhaji|dal tadka|lazzat paneer',       w: 8,  variants: [['Lazzat Paneer & Garlic Naan', 4], ['Paneer Angara & Dal Tadka', 3], ['Kadhai Mushroom & Veg Handi', 3]] },
-  { n: 'banvai|bulk|1kg|fish banvai|biryani banvai|sabji banvai',                      w: 7,  variants: [['Mutton Biryani Banvai', 4], ['Chicken Biryani Banvai', 3], ['Mutton & Fish Sabji Banvai', 2]] },
+  { n: 'biryani|mutton biryani|chicken biryani',                                w: 10, variants: [['Mutton Biryani', 5], ['Chicken Biryani', 5]] },
+  { n: 'saoji|gavrani|mutton sabji|khima kaleji|khema kaleji',                  w: 10, variants: [['Gavrani Chicken Saoji', 5], ['Mutton Sabji', 5], ['Khima Kaleji', 4]] },
+  { n: 'tandoori|mughlai|chatpata|chicken tandoori|chicken chatpata',           w: 9,  variants: [['Chicken Tandoori', 5], ['Chicken Chatpata', 4], ['Mughlai Chicken', 4]] },
+  { n: 'bhakri|bhakar|jawari|kankicha bhat|bhat|rice',                          w: 9,  variants: [['Jawari Bhakri & Kankicha Bhat', 5], ['Kankicha Bhat (Rice)', 4]] },
+  { n: 'patwadi|baingan bharta|baigan bharta|khakas paneer|homemade paneer',    w: 9,  variants: [['Patwadi & Baingan Bharta', 5], ['Khakas Paneer (Homemade Paneer)', 5]] },
+  { n: 'dadh ka anda|anda|amul butter',                                         w: 7,  variants: [['Dadh ka Anda', 5], ['Amul Butter Rich Taste', 3]] },
 ];
 
-// Dedicated Local SEO Keywords covering Parsodi, Umred, Bhiwapur Rd & Nagpur belt
+// Dedicated Local SEO Keywords covering Parsodi, Umred, Bhiwapur Rd & Vidarbha Specials
 const SEO_KEYWORDS = [
-  'best biryani in Umred',
+  'best mutton biryani in Umred',
   'Hotel Lazzat and Family Restaurant Parsodi',
-  'best Saoji restaurant in Umred Maharashtra',
-  'Kafsa Biryani in Parsodi Umred',
-  'Gavrani Chicken Saoji in Umred',
+  'best Gavrani Chicken Saoji in Umred Maharashtra',
+  'chicken biryani and mutton sabji in Parsodi Umred',
+  'Khima Kaleji and Chicken Tandoori in Umred',
   'best family restaurant on Bhiwapur Road Parsodi',
-  'Mutton Handi and Saoji in Umred',
+  'Jawari Bhakri and Kankicha Bhat in Umred',
+  'Patwadi and Baingan Bharta in Parsodi Umred',
+  'Khakas Paneer and homemade paneer in Umred',
   '24 hour open restaurant in Parsodi Umred',
   'best non veg dhaba in Umred Maharashtra',
-  'Mutton Lazzat Special Biryani in Umred',
-  'tandoori starters and Chinese food in Parsodi',
-  'best paneer and veg family restaurant in Umred',
-  'biryani banvai service in Parsodi Umred',
+  'Chicken Chatpata and Mughlai in Parsodi Umred',
+  'Dadh ka Anda and rustic food in Umred',
   'late night dhaba on Bhiwapur Road Umred',
-  'authentic Saoji mutton curry in Umred 441203',
+  'authentic Saoji restaurant in Umred 441203',
   'family dining restaurant in Chichghare Layout Parsodi',
-  'best dhaba near Umred Nagpur road',
+  'Amul butter and homemade paneer dishes in Umred',
   'top biryani and Saoji spot in Parsodi Umred',
 ];
 
@@ -103,47 +75,52 @@ const KEYWORD_PLACEMENTS = [
   'wherever it blends most naturally into a sentence',
 ];
 
-// Topics: id, prompt text, aur check regex — 100% matched to the official menu
+// Topics: id, prompt text, aur check regex — 100% matched to the updated menu
 const TOPICS = {
   location: {
     id: 'location',
     text: 'the convenient highway-side location: easy to spot on Bhiwapur Road in Chichghare Layout, Parsodi, Umred (Maharashtra), great for local families and travellers',
     must: /parsodi|umred|bhiwapur|chichghare|maharashtra|nagpur|441203|location|road|dhaba|spot|reach/i,
   },
-  biryani_kafsa: {
-    id: 'biryani_kafsa',
-    text: 'signature Biryani and Kafsa Biryani: fragrant, well-spiced Mutton Lazzat Special Biryani, Chicken Biryani, Mutton Biryani and generous Kafsa Biryani platters',
-    must: /biryani|kafsa|mutton biryani|chicken biryani|veg biryani|pulav|rice|spices|aroma|flavour|flavor/i,
+  biryani: {
+    id: 'biryani',
+    text: 'flavourful Mutton Biryani and Chicken Biryani: fragrant rice cooked with tender, well-spiced meat pieces and rich aroma',
+    must: /biryani|mutton biryani|chicken biryani|rice|spices|aroma|flavour|flavor/i,
   },
-  saoji_gavrani: {
-    id: 'saoji_gavrani',
-    text: 'authentic Saoji and Gavrani dishes: bold, spicy Chicken Saoji (Gavrani), Gavrani Chicken Curry/Fry and Mutton Saoji with rich Vidarbha masala',
-    must: /saoji|gavrani|chicken saoji|mutton saoji|spicy|masala|curry|fry|vidarbha|authentic|taste/i,
+  saoji_mutton_kaleji: {
+    id: 'saoji_mutton_kaleji',
+    text: 'authentic Gavrani Chicken Saoji, Mutton Sabji and Khima Kaleji: bold Vidarbha Saoji masala with tender Gavrani chicken, rich mutton sabji and spicy Khima Kaleji',
+    must: /saoji|gavrani|mutton sabji|khima|khema|kaleji|spicy|masala|vidarbha|authentic/i,
   },
-  handi_specials: {
-    id: 'handi_specials',
-    text: 'rich Handi and Lazzat specials: slow-cooked Mutton Handi, Gavrani Chicken Handi, Butter Chicken Handi, Lazzat Chicken Special, Mutton Bahubali, Mutton RaRa and Khima Kaleji',
-    must: /handi|bahubali|rara|khima|kaleji|lazzat chicken|lazzat special|butter chicken|dum ka|kolhapuri|lachha|gravy/i,
+  tandoori_mughlai_chatpata: {
+    id: 'tandoori_mughlai_chatpata',
+    text: 'Chicken Tandoori, Mughlai and Chicken Chatpata: smoky, juicy Chicken Tandoori alongside creamy Mughlai gravy and zesty Chicken Chatpata',
+    must: /tandoori|mughlai|mughalai|chatpata|smoky|juicy|chicken|starter|gravy/i,
   },
-  tandoor_chinese: {
-    id: 'tandoor_chinese',
-    text: 'smoky Tandoor and crispy Chinese starters: juicy Tandoori Chicken, Chicken Malai/Pahadi/Garlic Tikka, Chicken Lollipop, Chicken 65/69, Chilli Chicken Boneless, Paneer Tikka, Harabhara Kabab, Veg Manchurian and Crispy Veg',
-    must: /tandoori|tikka|kabab|lollipop|manchurian|chilli|chicken 65|chicken 69|chatpata|crispy|krispi|starter|starters|chinese|smoky/i,
+  bhakri_kankicha_bhat: {
+    id: 'bhakri_kankicha_bhat',
+    text: 'traditional Jawari chi Bhakri (Jawari Bhakar) and Kankicha Bhat (traditional rice): freshly made rustic Jawari Bhakri and comforting Kankicha Bhat rice that pair wonderfully with spicy gravies',
+    must: /bhakri|bhakar|jawari|kankicha|bhat|rice|traditional|rustic|fresh/i,
   },
-  paneer_mushroom_veg: {
-    id: 'paneer_mushroom_veg',
-    text: 'tasty Paneer, Mushroom and Veg curries: Lazzat Paneer, Lazzat Kolhapuri Paneer, Paneer Angara, Paneer Butter Masala, Kadhai Mushroom, Mushroom Kolhapuri, Veg Handi, Kaju Curry, Sev Bhaji and Dal Tadka',
-    must: /paneer|mushroom|veg handi|kaju curry|sev bhaji|kofta|dal fry|dal tadka|dal butter|veg|vegetarian|curry|gravy/i,
+  patwadi_bharta: {
+    id: 'patwadi_bharta',
+    text: 'authentic Vidarbha Patwadi and Baingan Bharta: classic homestyle Patwadi and smoky, flavourful Baingan Bharta that taste truly traditional',
+    must: /patwadi|patodi|baingan|baigan|bharta|smoky|traditional|vidarbha|homestyle/i,
   },
-  banvai_bulk: {
-    id: 'banvai_bulk',
-    text: 'Banvai (1Kg custom bulk cooking): super convenient Mutton Biryani Banvai, Chicken Biryani Banvai, Mutton/Chicken Sabji Banvai and Fish Banvai for family gatherings and group feasts',
-    must: /banvai|1kg|1 kg|bulk|group|gathering|party|mutton|chicken|fish|biryani|sabji|cooked/i,
+  khakas_homemade_paneer: {
+    id: 'khakas_homemade_paneer',
+    text: 'Khakas Paneer made with fresh homemade (ghar ka bana hua) paneer and pure Amul Butter: super soft, fresh house-made paneer cooked rich with genuine Amul Butter',
+    must: /khakas|paneer|homemade|ghar|fresh|soft|amul butter|butter/i,
   },
-  egg_roti_rice: {
-    id: 'egg_roti_rice',
-    text: 'fresh Tandoori Rotis, Naans, Rice and Egg dishes: hot Garlic Naan, Lachha Paratha, Tandoori Butter Roti, Jeera Lasun Rice, Masala Papad, Egg Curry and Egg Bhurji Curry',
-    must: /roti|naan|paratha|lachha|garlic naan|jeera|lasun|fried rice|papad|egg|bhurji|omelette|fresh|hot/i,
+  dadh_ka_anda: {
+    id: 'dadh_ka_anda',
+    text: 'unique rustic Dadh ka Anda: flavourful, well-spiced Dadh ka Anda that egg lovers really enjoy as a special dhaba treat',
+    must: /dadh|anda|egg|spicy|unique|special|taste/i,
+  },
+  amul_butter_quality: {
+    id: 'amul_butter_quality',
+    text: 'pure Amul Butter and fresh homemade paneer quality: real Amul Butter richness and house-made paneer instead of rubbery store-bought paneer, making every dish taste genuine',
+    must: /amul|butter|homemade|ghar|paneer|pure|fresh|quality|genuine|rich/i,
   },
   open_24_hours: {
     id: 'open_24_hours',
@@ -157,7 +134,7 @@ const TOPICS = {
   },
   service_value: {
     id: 'service_value',
-    text: 'generous portions, warm service and fair value: filling full/half plate options, quick hot serving and pocket-friendly value for groups (do not mention exact rupee amounts)',
+    text: 'generous portions, warm service and fair value: filling plates, quick hot serving and pocket-friendly value for groups (do not mention exact rupee amounts)',
     must: /service|staff|quick|fast|hot|portion|portions|quantity|value|worth|reasonable|budget|affordable|polite/i,
   },
   repeat: {
@@ -167,223 +144,214 @@ const TOPICS = {
   },
 };
 
-// Frontend hotel-lazzat-umred/app/page.js ke exact chip labels (100% menu-matched + strict isolation)
+// Frontend hotel-lazzat-umred/app/page.js ke exact chip labels (100% synced + strict isolation)
 const CHIPS = {
-  'Biryani & Kafsa': {
-    id: 'chip_biryani_kafsa',
-    text: 'aromatic Mutton Lazzat Special Biryani, Kafsa Biryani, Mutton Biryani and Chicken Biryani',
-    must: /biryani|kafsa|pulav|rice/i,
-    forbid: /manchurian|crispy veg|harabhara|mushroom|sev bhaji|kaju curry|egg bhurji|fish banvai/i,
-    strictRule: 'Focus strictly on Biryani & Kafsa (Mutton Lazzat Special Biryani, Kafsa Biryani, Mutton Biryani, Chicken Biryani, Veg Biryani). Do NOT mention Chinese starters, Mushroom, Sev Bhaji, or Fish Banvai.',
+  'Mutton & Chicken Biryani': {
+    id: 'chip_biryani',
+    text: 'aromatic, flavourful Mutton Biryani and Chicken Biryani cooked with tender meat and rich spices',
+    must: /biryani|mutton biryani|chicken biryani/i,
+    forbid: /patwadi|baingan|baigan|khakas|dadh ka anda|tandoori|mughlai|chatpata/i,
+    strictRule: 'Focus strictly on Mutton Biryani and Chicken Biryani. Do NOT mention Patwadi, Baingan Bharta, Khakas Paneer, Dadh ka Anda, Chicken Tandoori, Mughlai, or Chicken Chatpata.',
     personas: [
-      'a biryani lover from Umred who came specifically for Mutton Lazzat Special Biryani and Kafsa Biryani, enthusiastic and satisfied tone',
-      'a group of friends sharing a Full Kafsa Biryani and Chicken Biryani at Hotel Lazzat, lively and genuine tone',
+      'a biryani lover from Umred who came specifically for Mutton Biryani and Chicken Biryani, enthusiastic and satisfied tone',
+      'a group of friends sharing hot Mutton Biryani and Chicken Biryani at Hotel Lazzat, lively and genuine tone',
     ],
     buyerLines: [
-      'You ordered Mutton Lazzat Special Biryani and Chicken Biryani.',
-      'You shared a Full Kafsa Biryani platter with friends and family.',
+      'You ordered Mutton Biryani and Chicken Biryani here.',
+      'You came specifically for hot Mutton Biryani with family and friends.',
     ],
     openers: [
-      'start with ordering Mutton Lazzat Special Biryani or Kafsa Biryani at Hotel Lazzat',
-      'start with the aroma and rich spice blend of the biryani served hot',
-      'start with visiting Parsodi Umred specifically for their famous biryani and Kafsa',
+      'start with ordering Mutton Biryani or Chicken Biryani at Hotel Lazzat',
+      'start with the aroma and rich spice blend of the Mutton Biryani served hot',
+      'start with visiting Parsodi Umred specifically for their Mutton and Chicken Biryani',
     ],
     middleFlows: [
-      'mention how fragrant the rice was with tender, well-spiced pieces in the Mutton Lazzat Special Biryani or Kafsa Biryani',
-      'highlight the generous Full and Half portion sizes that make sharing Kafsa Biryani with family or friends super filling',
+      'mention how fragrant the rice was with tender, well-spiced meat pieces in the Mutton Biryani and Chicken Biryani',
+      'highlight the generous portion size and balanced spice that makes their biryani super filling',
     ],
     seoKeywords: [
-      'best biryani in Umred',
-      'Kafsa Biryani in Parsodi Umred',
-      'Mutton Lazzat Special Biryani in Umred',
+      'best mutton biryani in Umred',
+      'chicken biryani and mutton sabji in Parsodi Umred',
       'Hotel Lazzat and Family Restaurant Parsodi',
       'top biryani and Saoji spot in Parsodi Umred',
     ],
   },
-  'Saoji & Gavrani Specials': {
-    id: 'chip_saoji_gavrani',
-    text: 'authentic spicy Chicken Saoji (Gavrani), Gavrani Chicken Curry/Fry and Mutton Saoji',
-    must: /saoji|gavrani|chicken curry|chicken fry|mutton curry|mutton fry|spicy/i,
-    forbid: /manchurian|chilli paneer|crispy veg|mushroom|kaju curry|sev bhaji|kafsa|lollipop/i,
-    strictRule: 'Focus strictly on Saoji & Gavrani dishes (Chicken Saoji Gavrani, Chicken Curry/Fry Gavrani, Mutton Saoji, Mutton Curry/Fry). Do NOT mention Chinese starters, Paneer, Mushroom, or Kafsa.',
+  'Gavrani Saoji & Mutton Sabji': {
+    id: 'chip_saoji_mutton',
+    text: 'authentic spicy Gavrani Chicken Saoji, rich Mutton Sabji and flavourful Khima Kaleji',
+    must: /saoji|gavrani|mutton sabji|khima|khema|kaleji/i,
+    forbid: /khakas|patwadi|baingan|baigan|dadh ka anda|mughlai|tandoori/i,
+    strictRule: 'Focus strictly on Gavrani Chicken Saoji, Mutton Sabji and Khima Kaleji. Do NOT mention Khakas Paneer, Patwadi, Baingan Bharta, Dadh ka Anda, Mughlai, or Tandoori.',
     personas: [
-      'a Vidarbha spice lover from Umred / Nagpur side who came for authentic Gavrani Chicken Saoji and Mutton Saoji, heartfelt and impressed tone',
-      'a family diner enjoying hot Gavrani Chicken Curry and Mutton Saoji with rotis, warm and appreciative tone',
+      'a Vidarbha spice lover from Umred / Nagpur side who came for authentic Gavrani Chicken Saoji and Mutton Sabji, heartfelt and impressed tone',
+      'a family diner enjoying hot Gavrani Chicken Saoji, Mutton Sabji and Khima Kaleji, warm and appreciative tone',
     ],
     buyerLines: [
-      'You ordered Chicken Saoji (Gavrani) and Gavrani Chicken Fry.',
-      'You had Mutton Saoji and Mutton Curry with fresh Tandoori Roti.',
+      'You ordered Gavrani Chicken Saoji and Khima Kaleji.',
+      'You had Mutton Sabji and Gavrani Chicken Saoji with hot Jawari Bhakri.',
     ],
     openers: [
-      'start with craving authentic Gavrani Chicken Saoji or Mutton Saoji in Umred',
-      'start with the rich, bold Saoji masala flavour at Hotel Lazzat',
-      'start with ordering Gavrani Chicken Curry and Mutton Saoji with hot rotis',
+      'start with craving authentic Gavrani Chicken Saoji or Mutton Sabji in Umred',
+      'start with the bold Vidarbha Saoji masala flavour and Khima Kaleji at Hotel Lazzat',
+      'start with ordering Gavrani Chicken Saoji and Mutton Sabji with fresh Jawari Bhakri',
     ],
     middleFlows: [
-      'highlight the authentic Vidarbha Saoji spice kick and tender Gavrani chicken or mutton cooked properly in rich gravy',
-      'mention pairing hot Tandoori Butter Roti or Jeera Rice with Mutton Saoji and Gavrani Chicken Fry for a satisfying meal',
+      'highlight the authentic Vidarbha Saoji spice kick, tender Gavrani chicken, rich Mutton Sabji and well-cooked Khima Kaleji',
+      'mention pairing hot Jawari Bhakri or Kankicha Bhat rice with Mutton Sabji and Gavrani Chicken Saoji for a deeply satisfying meal',
     ],
     seoKeywords: [
-      'best Saoji restaurant in Umred Maharashtra',
-      'Gavrani Chicken Saoji in Umred',
-      'authentic Saoji mutton curry in Umred 441203',
-      'Mutton Handi and Saoji in Umred',
+      'best Gavrani Chicken Saoji in Umred Maharashtra',
+      'authentic Saoji restaurant in Umred 441203',
+      'chicken biryani and mutton sabji in Parsodi Umred',
       'best non veg dhaba in Umred Maharashtra',
     ],
   },
-  'Handi & Lazzat Specials': {
-    id: 'chip_handi_specials',
-    text: 'slow-cooked Mutton Handi, Gavrani Chicken Handi, Butter Chicken Handi, Lazzat Chicken Special, Mutton Bahubali, Mutton RaRa and Khima Kaleji',
-    must: /handi|bahubali|rara|khima|kaleji|lazzat chicken|lazzat special|butter chicken|dum ka|kolhapuri|lachha/i,
-    forbid: /manchurian|crispy veg|harabhara|mushroom|sev bhaji|kaju curry|egg bhurji/i,
-    strictRule: 'Focus strictly on Handi & Lazzat non-veg specials (Mutton Handi, Chicken Handi Gavrani, Butter Chicken Handi, Lazzat Chicken Special, Mutton Bahubali, Mutton RaRa, Khima Kaleji). Do NOT mention Veg/Paneer/Mushroom or Chinese starters.',
+  'Tandoori, Mughlai & Chatpata': {
+    id: 'chip_tandoori_mughlai',
+    text: 'smoky Chicken Tandoori, rich Mughlai gravy and zesty Chicken Chatpata',
+    must: /tandoori|mughlai|mughalai|chatpata/i,
+    forbid: /patwadi|baingan|baigan|khakas|dadh ka anda|kankicha|saoji/i,
+    strictRule: 'Focus strictly on Chicken Tandoori, Mughlai and Chicken Chatpata. Do NOT mention Patwadi, Baingan Bharta, Khakas Paneer, Dadh ka Anda, Kankicha Bhat, or Saoji.',
     personas: [
-      'a family group celebrating together over a Mutton Handi and Butter Chicken Handi, warm and pleased tone',
-      'a foodie trying Lazzat Chicken Special, Mutton Bahubali and Khima Kaleji with friends, excited and genuine tone',
+      'a group of friends hanging out over smoky Chicken Tandoori, Chicken Chatpata and Mughlai, upbeat and casual tone',
+      'a diner from Umred who loved the juicy Chicken Tandoori and rich Mughlai flavour cooked with Amul Butter, satisfied tone',
     ],
     buyerLines: [
-      'You ordered Mutton Handi and Gavrani Chicken Handi for your group.',
-      'You tried Lazzat Chicken Special, Mutton Bahubali and Butter Chicken Handi.',
+      'You ordered Chicken Tandoori and Chicken Chatpata with friends.',
+      'You tried their smoky Chicken Tandoori and rich Mughlai dish.',
     ],
     openers: [
-      'start with ordering Mutton Handi or Gavrani Chicken Handi for the table',
-      'start with trying their signature Lazzat Chicken Special or Mutton Bahubali',
-      'start with how rich and flavourful the Butter Chicken Handi and Mutton RaRa tasted',
+      'start with ordering Chicken Tandoori, Mughlai or Chicken Chatpata at Hotel Lazzat',
+      'start with how smoky and juicy the Chicken Tandoori came out',
+      'start with trying Chicken Chatpata and rich Mughlai gravy with friends',
     ],
     middleFlows: [
-      'mention how generously loaded the Mutton Handi or Chicken Handi was with tender pieces and thick, aromatic gravy',
-      'describe how well Mutton Bahubali, Lazzat Chicken Special or Khima Kaleji paired with Garlic Naan and Lachha Paratha',
+      'highlight the smoky char and juicy marination on the Chicken Tandoori alongside zesty Chicken Chatpata and creamy Mughlai',
     ],
     seoKeywords: [
-      'Mutton Handi and Saoji in Umred',
+      'Khima Kaleji and Chicken Tandoori in Umred',
+      'Chicken Chatpata and Mughlai in Parsodi Umred',
       'Hotel Lazzat and Family Restaurant Parsodi',
-      'best non veg dhaba in Umred Maharashtra',
       'best family restaurant on Bhiwapur Road Parsodi',
     ],
   },
-  'Tandoor & Chinese Starters': {
-    id: 'chip_starters',
-    text: 'Tandoori Chicken, Chicken Malai/Pahadi/Garlic Tikka, Chicken Lollipop, Chicken 65/69, Chilli Chicken, Paneer Tikka, Harabhara Kabab, Veg Manchurian and Crispy Veg',
-    must: /tandoori|tikka|kabab|lollipop|manchurian|chilli|chicken 65|chicken 69|chatpata|crispy|krispi|starter|starters|chinese/i,
-    forbid: /banvai|kafsa|saoji|mutton handi|khima kaleji|sev bhaji|dal tadka/i,
-    strictRule: 'Focus strictly on Tandoor & Chinese Starters from the menu (Tandoori Chicken, Chicken Tikka, Malai/Pahadi/Garlic Tikka, Chicken Lollipop, Chicken 65/69, Chilli Chicken, Paneer Tikka, Harabhara Kabab, Veg Manchurian, Crispy Veg). Do NOT mention Saoji, Kafsa, Handi, or Banvai.',
+  'Jawari Bhakri & Kankicha Bhat': {
+    id: 'chip_bhakri_bhat',
+    text: 'fresh rustic Jawari chi Bhakri (Jawari Bhakar) and comforting Kankicha Bhat (traditional rice)',
+    must: /bhakri|bhakar|jawari|kankicha|bhat|rice/i,
+    forbid: /dadh ka anda|tandoori|mughlai|chatpata/i,
+    strictRule: 'Focus strictly on Jawari chi Bhakri (Jawari Bhakar) and Kankicha Bhat (traditional rice). Make sure Kankicha Bhat is clearly treated as traditional rice. Do NOT mention Dadh ka Anda, Tandoori, Mughlai, or Chatpata.',
     personas: [
-      'a group of friends hanging out over Tandoori Chicken, Chicken Pahadi Tikka and Chicken 65, upbeat and casual tone',
-      'a family ordering Paneer Tikka, Harabhara Kabab, Crispy Veg and Chicken Malai Tikka as starters, satisfied tone',
+      'a traditional Vidarbha food lover thrilled to get fresh Jawari Bhakri and comforting Kankicha Bhat rice in Parsodi Umred, warm and nostalgic tone',
+      'a family diner pairing hot Jawari chi Bhakri and Kankicha Bhat rice with spicy gravies, genuinely pleased tone',
     ],
     buyerLines: [
-      'You ordered Tandoori Chicken, Chicken Malai Tikka and Chicken 65.',
-      'You tried Paneer Tikka, Crispy Veg, Veg Manchurian and Chicken Lollipop.',
+      'You ordered fresh Jawari Bhakri and Kankicha Bhat (traditional rice) here.',
+      'You enjoyed hot Jawari chi Bhakri and Kankicha Bhat rice with your meal.',
     ],
     openers: [
-      'start with ordering Tandoori Chicken, Chicken Tikka or Chinese starters here',
-      'start with how smoky and juicy the tandoor starters came out',
-      'start with trying Chicken 65, Chilli Chicken or Crispy Veg with friends',
+      'start with how fresh and authentic the Jawari Bhakri and Kankicha Bhat rice tasted at Hotel Lazzat',
+      'start with being so happy to find traditional Jawari chi Bhakri and Kankicha Bhat on Bhiwapur Road',
     ],
     middleFlows: [
-      'highlight the smoky char and juicy marination on the Tandoori Chicken, Malai Tikka, Pahadi Tikka or Chicken Lollipop',
-      'mention how crisp and well-tossed the Chinese starters like Chilli Chicken, Chicken 65, Veg Manchurian and Crispy Veg were',
+      'highlight the soft, hand-patted Jawari Bhakri and comforting Kankicha Bhat rice that tasted just like home and paired wonderfully with spicy Vidarbha curries',
     ],
     seoKeywords: [
-      'tandoori starters and Chinese food in Parsodi',
+      'Jawari Bhakri and Kankicha Bhat in Umred',
       'Hotel Lazzat and Family Restaurant Parsodi',
       'best family restaurant on Bhiwapur Road Parsodi',
-      'best dhaba near Umred Nagpur road',
     ],
   },
-  'Paneer, Mushroom & Veg': {
-    id: 'chip_veg_paneer',
-    text: 'Lazzat Paneer, Lazzat Kolhapuri Paneer, Paneer Angara, Paneer Butter Masala, Kadhai Mushroom, Veg Handi, Kaju Curry, Sev Bhaji and Dal Tadka',
-    must: /paneer|mushroom|veg handi|kaju curry|sev bhaji|kofta|dal fry|dal tadka|dal butter|veg|vegetarian/i,
-    forbid: /chicken|mutton|egg|fish|saoji|gavrani|kafsa|kaleji|bahubali|lollipop/i,
-    strictRule: 'Focus strictly on pure Vegetarian dishes from the menu (Lazzat Paneer, Lazzat Kolhapuri Paneer, Paneer Angara, Paneer Butter Masala, Paneer Tikka Masala, Kadhai Mushroom, Mushroom Kolhapuri, Veg Handi, Kaju Curry, Sev Bhaji, Dal Tadka). NEVER mention chicken, mutton, egg, fish, or any non-veg dish.',
+  'Patwadi & Baingan Bharta': {
+    id: 'chip_patwadi_bharta',
+    text: 'classic Vidarbha Patwadi and smoky, rustic Baingan Bharta',
+    must: /patwadi|patodi|baingan|baigan|bharta/i,
+    forbid: /chicken|mutton|kaleji|anda|tandoori|mughlai|biryani/i,
+    strictRule: 'Focus strictly on pure-veg traditional Vidarbha dishes: Patwadi and Baingan Bharta (may mention pairing with Jawari Bhakri or Kankicha Bhat rice). NEVER mention chicken, mutton, egg, or biryani.',
     personas: [
-      'a vegetarian family dining in Parsodi Umred who ordered Lazzat Paneer, Kadhai Mushroom and Dal Tadka, pleasantly surprised and warm tone',
-      'a local diner who loves their Paneer Angara, Sev Bhaji and Veg Handi with Garlic Naan, genuine and clear tone',
+      'a vegetarian family diner in Umred who loved the authentic Vidarbha Patwadi and smoky Baingan Bharta with Jawari Bhakri, warm and impressed tone',
+      'a local foodie craving rustic Baingan Bharta and homestyle Patwadi on Bhiwapur Road, sincere and happy tone',
     ],
     buyerLines: [
-      'You ordered Lazzat Paneer, Veg Handi and Dal Tadka with Garlic Naan.',
-      'You had Paneer Angara, Kadhai Mushroom and Sev Bhaji with family.',
+      'You ordered traditional Patwadi and smoky Baingan Bharta with Jawari Bhakri.',
+      'You enjoyed homestyle Vidarbha Patwadi and Baingan Bharta here.',
     ],
     openers: [
-      'start with ordering vegetarian dishes like Lazzat Paneer, Veg Handi or Kadhai Mushroom here',
-      'start with how tasty the Paneer and Dal Tadka options are for veg diners at Hotel Lazzat',
+      'start with ordering authentic Vidarbha Patwadi and Baingan Bharta at Hotel Lazzat',
+      'start with the smoky rustic flavour of their Baingan Bharta and homestyle Patwadi',
     ],
     middleFlows: [
-      'highlight the rich gravy and soft paneer in Lazzat Paneer, Paneer Angara or Lazzat Kolhapuri Paneer alongside Dal Tadka and Garlic Naan',
-      'mention how nice it is to have full Paneer, Mushroom and Veg variety like Kadhai Mushroom, Kaju Curry and Sev Bhaji under one roof',
+      'highlight the authentic smoky taste of the Baingan Bharta and rich traditional masala of Patwadi paired with hot Jawari Bhakri or Kankicha Bhat rice',
     ],
     seoKeywords: [
-      'best paneer and veg family restaurant in Umred',
+      'Patwadi and Baingan Bharta in Parsodi Umred',
       'Hotel Lazzat and Family Restaurant Parsodi',
-      'best family restaurant on Bhiwapur Road Parsodi',
       'family dining restaurant in Chichghare Layout Parsodi',
     ],
   },
-  'Banvai (Bulk Order)': {
-    id: 'chip_banvai',
-    text: 'custom 1Kg Banvai service — Mutton Biryani Banvai, Chicken Biryani Banvai, Mutton/Chicken Sabji Banvai and Fish Banvai',
-    must: /banvai|1kg|1 kg|bulk|group|gathering|sabji banvai|biryani banvai|fish banvai/i,
-    forbid: /manchurian|crispy veg|kaju curry|sev bhaji|egg bhurji/i,
-    strictRule: 'Focus strictly on their Banvai (1Kg custom/bulk cooking) service — Mutton Biryani Banvai, Chicken Biryani Banvai, Mutton Sabji Banvai, Chicken Sabji Banvai, or Fish Banvai. Do NOT mention Chinese starters or Sev Bhaji.',
+  'Homemade & Khakas Paneer': {
+    id: 'chip_paneer',
+    text: 'signature Khakas Paneer made with fresh homemade (ghar ka bana hua) paneer and rich Amul Butter',
+    must: /khakas|paneer|homemade|ghar|amul butter|butter/i,
+    forbid: /chicken|mutton|kaleji|anda|biryani|tandoori/i,
+    strictRule: 'Focus strictly on Khakas Paneer, fresh homemade (ghar ka bana hua) paneer and pure Amul Butter richness. NEVER mention chicken, mutton, egg, or non-veg dishes.',
     personas: [
-      'a host from Umred who booked 1Kg Mutton Biryani Banvai and Chicken Sabji Banvai for a family get-together, relieved and happy tone',
-      'a group of friends who got Mutton Sabji Banvai and Fish Banvai cooked here for an outing, lively and appreciative tone',
+      'a vegetarian diner in Umred impressed by how soft the homemade paneer tasted in Khakas Paneer cooked with Amul Butter, warm and genuine tone',
+      'a family dining in Parsodi who loved the fresh ghar-ka-bana paneer and rich Amul Butter flavour in Khakas Paneer',
     ],
     buyerLines: [
-      'You booked Mutton Biryani Banvai and Chicken Sabji Banvai for a family gathering.',
-      'You ordered Chicken Biryani Banvai / Fish Banvai for a group feast.',
+      'You ordered Khakas Paneer made with fresh homemade paneer and Amul Butter.',
+      'You loved how soft and fresh their house-made paneer tasted in Khakas Paneer.',
     ],
     openers: [
-      'start with ordering Mutton Biryani Banvai or Chicken Biryani Banvai here',
-      'start with how convenient their 1Kg Banvai cooking service is for family gatherings in Umred',
+      'start with trying Khakas Paneer made with fresh homemade paneer at Hotel Lazzat',
+      'start with how soft and fresh the homemade paneer felt compared to usual restaurant paneer',
     ],
     middleFlows: [
-      'mention how freshly cooked, flavourful and well-packed the 1Kg Biryani Banvai or Mutton/Chicken/Fish Sabji Banvai turned out for the whole group',
+      'highlight the creamy richness of genuine Amul Butter and the melt-in-mouth softness of their fresh homemade paneer in Khakas Paneer',
     ],
     seoKeywords: [
-      'biryani banvai service in Parsodi Umred',
+      'Khakas Paneer and homemade paneer in Umred',
+      'Amul butter and homemade paneer dishes in Umred',
       'Hotel Lazzat and Family Restaurant Parsodi',
-      'best biryani in Umred',
-      'best non veg dhaba in Umred Maharashtra',
     ],
   },
-  'Egg & Roti-Rice': {
-    id: 'chip_egg_roti',
-    text: 'Egg Curry, Egg Bhurji Curry, Garlic Naan, Lachha Paratha, Tandoori Butter Roti, Jeera Lasun Rice and Masala Papad',
-    must: /egg|bhurji|omelette|roti|naan|paratha|jeera|lasun|fried rice|papad/i,
-    forbid: /banvai|kafsa|mutton handi|bahubali|khima kaleji/i,
-    strictRule: 'Focus strictly on Egg dishes (Egg Curry, Egg Bhurji Curry, Egg Masala) and fresh Roti, Naan, Paratha, Jeera Lasun Rice, Fried Rice and Papad. Do NOT mention Banvai, Kafsa, or Mutton Handi.',
+  'Dadh ka Anda': {
+    id: 'chip_dadh_anda',
+    text: 'rustic, flavourful Dadh ka Anda cooked with authentic dhaba spices',
+    must: /dadh|anda|egg/i,
+    forbid: /patwadi|baingan|baigan|khakas|biryani|tandoori|mughlai/i,
+    strictRule: 'Focus strictly on Dadh ka Anda. Do NOT mention Patwadi, Baingan Bharta, Khakas Paneer, Biryani, Tandoori, or Mughlai.',
     personas: [
-      'a highway traveller stopping for a quick, hot meal of Egg Bhurji Curry, Tandoori Butter Roti and Jeera Lasun Rice, practical and satisfied tone',
-      'a diner enjoying hot Garlic Naan, Lachha Paratha, Masala Papad and Egg Curry, simple and natural tone',
+      'a foodie stopping on Bhiwapur Road Parsodi who tried the unique Dadh ka Anda and loved its rustic dhaba spice, lively and satisfied tone',
+      'an egg lover from Umred who came specifically for Dadh ka Anda with Jawari Bhakri, genuine and clear tone',
     ],
     buyerLines: [
-      'You ordered Egg Bhurji Curry with Tandoori Butter Roti and Jeera Lasun Rice.',
-      'You had Egg Curry, Garlic Naan, Lachha Paratha and Masala Papad.',
+      'You ordered their special Dadh ka Anda with fresh bhakri.',
+      'You tried Dadh ka Anda for the first time at Hotel Lazzat.',
     ],
     openers: [
-      'start with stopping for a hot meal of Egg Curry, Egg Bhurji or fresh Tandoori Roti and Naan',
-      'start with how fresh and crisp the Garlic Naan, Lachha Paratha and Masala Papad were served',
+      'start with trying their special Dadh ka Anda at Hotel Lazzat in Parsodi',
+      'start with how unique and flavourful the rustic Dadh ka Anda tasted',
     ],
     middleFlows: [
-      'mention how fresh off the tandoor the Garlic Naan, Lachha Paratha and Tandoori Butter Roti tasted with spicy Egg Curry or Jeera Lasun Rice',
+      'mention the smoky, rustic dhaba flavour and rich masala of Dadh ka Anda that makes it a must-try dish in Umred',
     ],
     seoKeywords: [
-      'late night dhaba on Bhiwapur Road Umred',
+      'Dadh ka Anda and rustic food in Umred',
       'Hotel Lazzat and Family Restaurant Parsodi',
-      '24 hour open restaurant in Parsodi Umred',
+      'late night dhaba on Bhiwapur Road Umred',
     ],
+  },
+  'Amul Butter & Fresh Quality': {
+    id: 'chip_amul_quality',
+    text: 'pure Amul Butter cooking and fresh homemade paneer quality across the menu',
+    must: /amul|butter|homemade|ghar|paneer|pure|fresh|quality|genuine/i,
   },
   'Open 24 Hours': {
     id: 'chip_24_hours',
     text: 'dependable 24-hour open restaurant and dhaba service on Bhiwapur Road, Parsodi, Umred',
     must: /24|24 hours|24x7|late night|midnight|night|anytime|open|hours/i,
-  },
-  'Family & Dhaba Vibe': {
-    id: 'chip_family_vibe',
-    text: 'casual, family-friendly restaurant and dhaba ambience operating in Parsodi since 2010',
-    must: /family|families|dhaba|casual|seating|atmosphere|vibe|friends|comfortable|2010/i,
   },
   'Parsodi Umred': {
     id: 'chip_location',
@@ -393,9 +361,10 @@ const CHIPS = {
 };
 
 const ALL_TOPICS = [
-  'location', 'biryani_kafsa', 'saoji_gavrani', 'handi_specials',
-  'tandoor_chinese', 'paneer_mushroom_veg', 'banvai_bulk', 'egg_roti_rice',
-  'open_24_hours', 'family_dhaba_vibe', 'service_value', 'repeat',
+  'location', 'biryani', 'saoji_mutton_kaleji', 'tandoori_mughlai_chatpata',
+  'bhakri_kankicha_bhat', 'patwadi_bharta', 'khakas_homemade_paneer',
+  'dadh_ka_anda', 'amul_butter_quality', 'open_24_hours',
+  'family_dhaba_vibe', 'service_value', 'repeat',
 ];
 
 // Neutral supporting topics safe to pair with ANY dish chip (never introduces another dish category)
@@ -405,14 +374,14 @@ const SUPPORTING_TOPICS = [
 
 // Socio-Economic Class Matrix (Umred, Parsodi, Bhiwapur, Nagpur highway & family diners)
 const PERSONAS = [
-  { id: 'umred_family', cls: 'upper', text: 'a family from Umred dining out for dinner at Hotel Lazzat in Parsodi, warm and appreciative of both veg and non-veg choices' },
+  { id: 'umred_family', cls: 'upper', text: 'a family from Umred dining out for dinner at Hotel Lazzat in Parsodi, warm and appreciative of both veg and non-veg Vidarbha dishes' },
   { id: 'nagpur_traveller', cls: 'upper', text: 'a highway traveller passing through Bhiwapur Road late at night who was relieved to find a 24-hour restaurant serving hot food, crisp and grateful tone' },
-  { id: 'saoji_foodie', cls: 'middle', text: 'a Vidarbha foodie who loves spicy Gavrani Chicken Saoji, Mutton Saoji and Mutton Lazzat Special Biryani, enthusiastic and natural tone' },
+  { id: 'saoji_foodie', cls: 'middle', text: 'a Vidarbha foodie who loves spicy Gavrani Chicken Saoji, Mutton Sabji, Khima Kaleji and Mutton Biryani, enthusiastic and natural tone' },
   { id: 'local_parsodi', cls: 'mass', text: 'a local resident from Parsodi / Umred, speaks plain and natural, short sentences, a little loose grammar is fine' },
-  { id: 'friends_group', cls: 'middle', text: 'a group of friends sharing Kafsa Biryani, Tandoori Chicken and Mutton Handi together, lively and casual tone' },
-  { id: 'banvai_host', cls: 'upper', text: 'someone who ordered 1Kg Biryani Banvai / Sabji Banvai for a family gathering, satisfied with taste and quantity' },
+  { id: 'traditional_lover', cls: 'middle', text: 'someone who loves rustic Vidarbha dishes like Jawari Bhakri, Kankicha Bhat rice, Patwadi, Baingan Bharta and Dadh ka Anda, warm and nostalgic tone' },
+  { id: 'friends_group', cls: 'middle', text: 'a group of friends sharing Chicken Tandoori, Chicken Chatpata, Mughlai and Biryani together, lively and casual tone' },
   { id: 'blunt', cls: 'mass', text: 'a straightforward no-nonsense diner, few words, says only what tasted good' },
-  { id: 'regular_2010', cls: 'middle', text: 'a longtime regular who has known Hotel Lazzat in Parsodi for years and trusts it for consistent biryani and Saoji taste' },
+  { id: 'regular_2010', cls: 'middle', text: 'a longtime regular who has known Hotel Lazzat in Parsodi for years and trusts their Amul Butter and homemade paneer quality' },
 ];
 
 const WRITING_STYLES = [
@@ -423,29 +392,29 @@ const WRITING_STYLES = [
 ];
 
 const HINGLISH_LEVELS = [
-  'mostly Hindi words, only a few English words like biryani, Kafsa, Saoji, Gavrani, tandoori, family, dhaba, 24 hours',
+  'mostly Hindi words, only a few English words like biryani, Gavrani Saoji, Mutton Sabji, Khima Kaleji, Tandoori, Jawari Bhakri, Kankicha Bhat, Amul Butter, homemade paneer, 24 hours',
   'half Hindi, half English words',
   'Hindi grammar but many common English words mixed in',
 ];
 
 const OPENERS = [
-  'start with the dish you ordered (Mutton Lazzat Special Biryani, Kafsa Biryani, Chicken Saoji Gavrani, Mutton Handi, Tandoori Chicken or Lazzat Paneer)',
+  'start with the dish you ordered (Mutton Biryani, Chicken Biryani, Gavrani Chicken Saoji, Mutton Sabji, Khima Kaleji, Chicken Tandoori, Patwadi, Baingan Bharta or Khakas Paneer)',
   'start with visiting Hotel Lazzat on Bhiwapur Road in Parsodi, Umred',
   'start with stopping by late at night since it stays open 24 hours',
-  'start with how flavourful and hot the food was served',
-  'start with dining here with family or friends in a relaxed dhaba setting',
+  'start with the rich taste of genuine Amul Butter and fresh homemade paneer',
+  'start with enjoying authentic Jawari Bhakri and Kankicha Bhat rice with family',
   'start in the middle of a thought, casually',
-  'start with trying their 1Kg Banvai or Full Handi with a group',
+  'start with trying rustic specials like Dadh ka Anda, Patwadi or Baingan Bharta',
   'start with your plain verdict in your own words',
 ];
 
 // Middle-Part Story Diversity
 const MIDDLE_FLOWS = [
-  'mention how aromatic and filling the Mutton Lazzat Special Biryani or Kafsa Biryani was with tender pieces',
-  'highlight the authentic spicy Vidarbha masala in Gavrani Chicken Saoji, Mutton Saoji or Mutton Handi',
-  'describe how crisp and smoky the Tandoori Chicken, Chicken Malai Tikka, Chicken 65 or Veg Manchurian tasted',
-  'talk about the fresh hot Garlic Naan, Lachha Paratha, Lazzat Paneer and Dal Tadka that made family dining great for everyone',
-  'focus on the 24-hour open convenience on Bhiwapur Road, quick service and generous portions',
+  'mention how aromatic and tender the Mutton Biryani and Chicken Biryani were alongside spicy Gavrani Chicken Saoji, Mutton Sabji and Khima Kaleji',
+  'highlight the smoky Chicken Tandoori, creamy Mughlai and zesty Chicken Chatpata cooked with real Amul Butter',
+  'describe how authentic the rustic Jawari Bhakri, Kankicha Bhat rice, Patwadi, Baingan Bharta and Dadh ka Anda tasted',
+  'talk about how soft the fresh homemade (ghar ka bana hua) paneer felt in Khakas Paneer with genuine Amul Butter richness',
+  'focus on the 24-hour open convenience on Bhiwapur Road, relaxed family dhaba seating and quick hot service',
 ];
 
 const ENDINGS = [
@@ -458,24 +427,24 @@ const ENDINGS = [
 ];
 
 const BUYER_LINES = [
-  'You ordered Mutton Lazzat Special Biryani and Chicken Saoji (Gavrani).',
-  'You shared a Full Kafsa Biryani and Tandoori Chicken with friends.',
-  'You had Mutton Handi, Garlic Naan and Jeera Lasun Rice with family.',
-  'You stopped by late at night for hot Lazzat Paneer, Dal Tadka and Tandoori Butter Roti.',
-  'You ordered 1Kg Mutton Biryani Banvai for a family gathering.',
+  'You ordered Mutton Biryani, Gavrani Chicken Saoji and Jawari Bhakri.',
+  'You shared Chicken Tandoori, Mughlai and Chicken Chatpata with friends.',
+  'You had Mutton Sabji, Khima Kaleji and Kankicha Bhat (rice) with family.',
+  'You ordered Patwadi, Baingan Bharta and Khakas Paneer made with homemade paneer and Amul Butter.',
+  'You tried their special Dadh ka Anda and Chicken Biryani late at night.',
 ];
 
 // 3 length-varied tone samples per language (short, medium, long feel ke liye)
 const EXAMPLES = {
   ENGLISH: [
-    'Loved the spicy Gavrani Chicken Saoji and hot rotis at Hotel Lazzat in Parsodi.',
-    'Stopped on Bhiwapur Road in Parsodi Umred for Mutton Lazzat Special Biryani and Tandoori Chicken, the spices were spot on, portions were generous and everything arrived piping hot.',
-    'Visited Hotel Lazzat and Family Restaurant in Chichghare Layout, Parsodi with my whole family after a late drive and was so glad it stays open 24 hours. We ordered Kafsa Biryani, Gavrani Chicken Saoji and Lazzat Paneer with Garlic Naan so both veg and non-veg diners were happy. The rice was fragrant, the Saoji gravy had that real Vidarbha kick, and the casual dhaba seating felt relaxed and welcoming. Quick service, filling portions and definitely a dependable stop near Umred.',
+    'Loved the spicy Gavrani Chicken Saoji and hot Jawari Bhakri at Hotel Lazzat in Parsodi.',
+    'Stopped on Bhiwapur Road in Parsodi Umred for Mutton Biryani, Khima Kaleji and Chicken Tandoori, the spices were spot on, Amul Butter richness stood out and everything arrived piping hot.',
+    'Visited Hotel Lazzat and Family Restaurant in Chichghare Layout, Parsodi with my whole family after a late drive and was so glad it stays open 24 hours. We ordered Gavrani Chicken Saoji, Mutton Sabji with fresh Jawari Bhakri and Kankicha Bhat rice, while the vegetarian members loved Patwadi, smoky Baingan Bharta and Khakas Paneer made with soft homemade paneer and Amul Butter. Everything tasted authentic and fresh, the seating felt relaxed, and service was prompt.',
   ],
   HINGLISH: [
-    'parsodi umred me gavrani chicken saoji aur biryani ka taste ekdum zabardast mila.',
-    'bhiwapur road parsodi me friends ke saath Kafsa Biryani aur Tandoori Chicken khaya tha, quantity kaafi achhi thi aur khana bilkul garam aur tasty serve hua.',
-    'raat ko late travel karte waqt Parsodi Umred me Hotel Lazzat par ruke the aur 24 hours khula hone ki wajah se bahut rahat mili. Humne Mutton Lazzat Special Biryani, Chicken Saoji Gavrani aur veg ke liye Lazzat Paneer ke saath Garlic Naan mangwaya tha. Saoji ka masala bilkul authentic laga aur biryani ke pieces bhi kaafi tender the, family ke saath baithne ka mahol bhi aaramdayak tha aur service jaldi mil gayi.',
+    'parsodi umred me gavrani chicken saoji aur jawari bhakri ka taste ekdum zabardast mila.',
+    'bhiwapur road parsodi me friends ke saath Mutton Biryani, Chicken Tandoori aur Khima Kaleji khaya tha, Amul butter aur masalo ka swad bilkul authentic laga.',
+    'raat ko late travel karte waqt Parsodi Umred me Hotel Lazzat par ruke the aur 24 hours khula hone ki wajah se bahut rahat mili. Humne Gavrani Chicken Saoji, Mutton Sabji, Jawari Bhakri aur Kankicha Bhat rice liya aur veg ke liye Patwadi, Baingan Bharta aur ghar ke bane hue paneer wala Khakas Paneer mangwaya. Amul butter ki khushboo aur asli Vidarbha taste sabko pasand aaya, family ke saath baithne ka mahol bhi badhiya tha.',
   ],
 };
 
@@ -854,7 +823,7 @@ function buildPrompt(body, recent) {
   const category = String(body.category || 'FAMILY RESTAURANT, BIRYANI & SAOJI DHABA IN PARSODI, UMRED').slice(0, 200);
   const description = String(
     body.description ||
-      'Casual, family-friendly restaurant and dhaba established around 2010 on Bhiwapur Rd, Chichghare Layout, Parsodi, Umred, Maharashtra (open 24 hours), known for Mutton Lazzat Special Biryani, Kafsa Biryani, Gavrani Chicken & Mutton Saoji, Mutton/Chicken Handi, Tandoor & Chinese starters, Lazzat Paneer, Mushroom & Veg curries and 1Kg Banvai.'
+      'Casual, family-friendly restaurant and dhaba established around 2010 on Bhiwapur Rd, Chichghare Layout, Parsodi, Umred, Maharashtra (open 24 hours), known for Mutton Biryani, Chicken Biryani, Gavrani Chicken Saoji, Mutton Sabji, Khima Kaleji, Chicken Chatpata, Mughlai, Chicken Tandoori, Jawari Bhakri, Kankicha Bhat (rice), Baingan Bharta, Patwadi, Dadh ka Anda, Khakas Paneer made with fresh homemade paneer and pure Amul Butter.'
   ).slice(0, 600);
   const city = String(body.city || 'Parsodi, Umred, Maharashtra').slice(0, 120);
 
@@ -968,7 +937,7 @@ RULES:
 ${punctuationRule}
 - Never start with: ${BANNED_OPENINGS.join(', ')}.
 - Sound like a real human diner praising from the heart, not an ad. No hashtags, slogans, keyword stuffing, or heavy marketing words.
-- MENU ACCURACY: Only mention dishes that actually exist on Hotel Lazzat's menu (Biryani, Kafsa Biryani, Chicken/Mutton Saoji, Gavrani Chicken, Mutton/Chicken Handi, Mutton Bahubali, Lazzat Chicken Special, Tandoori Chicken, Tikkas, Chinese Starters, Lazzat Paneer, Mushroom, Veg Handi, Kaju Curry, Sev Bhaji, Dal Tadka, Egg Curry, Rotis/Naans, Banvai). Never invent pizzas, burgers, pasta, or sushi.
+- MENU ACCURACY: Only mention dishes and ingredients from Hotel Lazzat's verified menu (Mutton Biryani, Chicken Biryani, Gavrani Chicken Saoji, Mutton Sabji, Khima Kaleji, Chicken Chatpata, Mughlai, Chicken Tandoori, Jawari chi Bhakri / Jawari Bhakar, Kankicha Bhat [which is a traditional rice dish], Baingan Bharta, Khakas Paneer made with fresh homemade paneer, Dadh ka Anda, Patwadi, and pure Amul Butter). NEVER invent Kafsa, Bahubali, Manchurian, Crispy Veg, Mushroom, Sev Bhaji, Banvai, pizzas, burgers, pasta, or sushi.
 - No fake facts: no other restaurant names, no exact rupee menu prices or bill totals, no fake discount percentages.
 - Complete thought only. Output ONLY the review text.`;
 
@@ -1044,6 +1013,9 @@ async function attempt(apiKey, body, recent, signal, strict = true) {
     if (!languageOk(review, language, words)) return { ok: false, error: 'Wrong language style.' };
     if (!topic.must.test(review)) return { ok: false, error: 'Review missed the selected topic.' };
     if (topic.forbid && topic.forbid.test(review)) return { ok: false, error: 'Review mentioned an unrelated dish.' };
+    if (/\b(kafsa|bahubali|manchurian|crispy veg|lollipop|mushroom|kaju curry|sev bhaji|banvai|pizza|burger|pasta|sushi)\b/i.test(review)) {
+      return { ok: false, error: 'Review mentioned a removed/non-menu item.' };
+    }
     if (extraChips.some((c) => !c.must.test(review))) return { ok: false, error: 'Review missed a selected keyword.' };
 
     const recentOpenings = recent.map((r) => r.open).filter(Boolean);
