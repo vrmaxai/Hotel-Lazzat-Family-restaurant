@@ -34,15 +34,15 @@ function probeImage(src) {
 /* =====================================================================
    CLIENT CONFIG — Hotel Lazzat & Family Restaurant (Parsodi, Umred)
    Address: Bhiwapur Rd, Chichghare Layout, Parsodi, Umred, Maharashtra 441203
-   Open 24 Hours · Established ~2010 · Biryani, Kafsa, Saoji & Family Dining
+   Open 24 Hours · Established ~2010 · Biryani, Gavrani Saoji, Bhakri & Family Dining
    ===================================================================== */
 const CLIENT_CONFIG = {
   clientId: "hotel_lazzat_parsodi_umred_01",
   businessName: "Hotel Lazzat & Family Restaurant",
-  subHeading: "Biryani · Kafsa · Saoji & Gavrani · Open 24 Hours",
+  subHeading: "Biryani · Gavrani Saoji · Jawari Bhakri · Open 24 Hours",
   tagline: "FAMILY RESTAURANT, BIRYANI & SAOJI DHABA IN PARSODI, UMRED",
   description:
-    "Established around 2010 on Bhiwapur Rd, Chichghare Layout, Parsodi, Umred, Maharashtra 441203 and open 24 hours, Hotel Lazzat & Family Restaurant is a casual, family-friendly restaurant and dhaba known for Mutton Lazzat Special Biryani, Kafsa Biryani, Gavrani Chicken & Mutton Saoji, Mutton & Chicken Handi, Mutton Bahubali, Tandoor & Chinese starters, Lazzat Paneer, Mushroom & Veg curries and 1Kg Banvai orders.",
+    "Established around 2010 on Bhiwapur Rd, Chichghare Layout, Parsodi, Umred, Maharashtra 441203 and open 24 hours, Hotel Lazzat & Family Restaurant is a casual, family-friendly restaurant and dhaba known for Mutton Biryani, Chicken Biryani, Gavrani Chicken Saoji, Mutton Sabji, Khima Kaleji, Chicken Chatpata, Mughlai, Chicken Tandoori, Jawari chi Bhakri, Kankicha Bhat (rice), Baingan Bharta, Patwadi, Dadh ka Anda, Khakas Paneer made with fresh homemade paneer and pure Amul Butter.",
   city: "Parsodi, Umred, Maharashtra",
   fullAddress:
     "Bhiwapur Rd, Chichghare Layout, Parsodi, Umred, Maharashtra 441203",
@@ -55,73 +55,101 @@ const CLIENT_CONFIG = {
   mapsDirectionUrl:
     "https://www.google.com/maps/dir/?api=1&destination=Hotel+Lazzat+%26+Family+Restaurant+Parsodi+Umred&destination_place_id=ChIJp7Z-Q5yr1DsRmwgf1GkXRgo",
   // 8 Quick Actions (4 upar: Call, WhatsApp, Save Contact, Directions | 4 niche: Instagram, Facebook, Website, Google Page)
-  instagramUrl:
-    "",
+  instagramUrl: "",
   facebookUrl: "",
   websiteUrl: "",
-  googlePageUrl:
-    "",
+  googlePageUrl: "",
   agencyName: "VR Max AI",
   agencyWhatsapp: "918700660097",
   agencyPhoneDisplay: "+91 87006 60097",
   customInstruction:
-    "You are an authentic diner in Parsodi / Umred, Maharashtra writing an unscripted Google Maps review for Hotel Lazzat & Family Restaurant on Bhiwapur Road (open 24 hours). Write like a real human speaking straight from the heart about their Mutton Lazzat Special Biryani, Kafsa Biryani, Gavrani Chicken & Mutton Saoji, Mutton/Chicken Handi, Mutton Bahubali, Tandoor & Chinese starters, Lazzat Paneer, Mushroom & Veg curries, 1Kg Banvai service and relaxed family dhaba vibe. Never use robotic or repetitive openings.",
+    "You are an authentic diner in Parsodi / Umred, Maharashtra writing an unscripted Google Maps review for Hotel Lazzat & Family Restaurant on Bhiwapur Road (open 24 hours). Write like a real human speaking straight from the heart about their Mutton Biryani, Chicken Biryani, Gavrani Chicken Saoji, Mutton Sabji, Khima Kaleji, Chicken Chatpata, Mughlai, Chicken Tandoori, Jawari chi Bhakri, Kankicha Bhat (traditional rice), Baingan Bharta, Patwadi, Dadh ka Anda, Khakas Paneer made with fresh homemade paneer and pure Amul Butter. Never use robotic or repetitive openings.",
   // NOTE: chips ke labels hotel-lazzat-umred/app/api/reviews/route.js ke CHIPS se bilkul exact same hain
   chips: [
     {
       label: "All",
       context:
-        "overall biryani, Saoji and family dining experience at Hotel Lazzat & Family Restaurant",
+        "overall biryani, Gavrani Saoji, rustic Vidarbha dishes and family dining experience at Hotel Lazzat & Family Restaurant",
     },
     {
-      label: "Biryani & Kafsa",
+      label: "Mutton Biryani",
       context:
-        "aromatic Mutton Lazzat Special Biryani, Kafsa Biryani, Mutton Biryani and Chicken Biryani",
+        "aromatic, flavourful Mutton Biryani cooked with tender mutton pieces and rich spices",
     },
     {
-      label: "Saoji & Gavrani Specials",
+      label: "Chicken Biryani",
       context:
-        "authentic spicy Chicken Saoji (Gavrani), Gavrani Chicken Curry/Fry and Mutton Saoji",
+        "fragrant, spiced Chicken Biryani served hot with tender chicken pieces",
     },
     {
-      label: "Handi & Lazzat Specials",
+      label: "Gavrani Saoji",
       context:
-        "slow-cooked Mutton Handi, Gavrani Chicken Handi, Butter Chicken Handi, Lazzat Chicken Special, Mutton Bahubali and Khima Kaleji",
+        "authentic spicy Gavrani Chicken Saoji cooked in bold Vidarbha Saoji masala",
     },
     {
-      label: "Tandoor & Chinese Starters",
+      label: "Mutton Sabji",
       context:
-        "Tandoori Chicken, Malai/Pahadi/Garlic Tikka, Chicken Lollipop, Chicken 65/69, Chilli Chicken, Paneer Tikka, Veg Manchurian and Crispy Veg",
+        "rich, slow-cooked Mutton Sabji with authentic Vidarbha spices and tender mutton",
     },
     {
-      label: "Paneer, Mushroom & Veg",
+      label: "Khima Kaleji",
       context:
-        "Lazzat Paneer, Lazzat Kolhapuri Paneer, Paneer Angara, Kadhai Mushroom, Veg Handi, Kaju Curry, Sev Bhaji and Dal Tadka",
+        "spicy, rich Khima Kaleji cooked cleanly with bold dhaba-style spices",
     },
     {
-      label: "Banvai (Bulk Order)",
+      label: "Chicken Tandoori",
       context:
-        "custom 1Kg Banvai service — Mutton Biryani Banvai, Chicken Biryani Banvai, Mutton/Chicken Sabji Banvai and Fish Banvai",
+        "smoky, juicy Chicken Tandoori freshly roasted with rich spices and butter finish",
     },
     {
-      label: "Egg & Roti-Rice",
+      label: "Chicken Chatpata",
       context:
-        "Egg Curry, Egg Bhurji Curry, Garlic Naan, Lachha Paratha, Tandoori Butter Roti, Jeera Lasun Rice and Masala Papad",
+        "zesty, tangy Chicken Chatpata bursting with lively masala flavours",
     },
     {
-      label: "Open 24 Hours",
+      label: "Mughlai",
       context:
-        "dependable 24-hour open restaurant and dhaba service on Bhiwapur Road, Parsodi, Umred",
+        "rich, creamy Mughlai dish cooked with aromatic spices and Amul Butter",
     },
     {
-      label: "Family & Dhaba Vibe",
+      label: "Jawari Bhakri",
       context:
-        "casual, family-friendly restaurant and dhaba ambience operating in Parsodi since 2010",
+        "fresh, hot hand-patted Jawari chi Bhakri (Jawari Bhakar) with authentic rustic taste",
     },
     {
-      label: "Parsodi Umred",
+      label: "Kankicha Bhat",
       context:
-        "easy-to-reach location on Bhiwapur Road, Chichghare Layout, Parsodi, Umred, Maharashtra",
+        "comforting traditional Kankicha Bhat (authentic Vidarbha rice dish) served hot and fresh",
+    },
+    {
+      label: "Baingan Bharta",
+      context:
+        "smoky, rustic Baingan Bharta cooked in authentic Vidarbha dhaba style",
+    },
+    {
+      label: "Patwadi",
+      context:
+        "classic Vidarbha homestyle Patwadi cooked with authentic traditional spices",
+    },
+    {
+      label: "Khakas Paneer",
+      context:
+        "signature Khakas Paneer prepared with fresh homemade paneer and pure Amul Butter",
+    },
+    {
+      label: "Dadh ka Anda",
+      context:
+        "rustic, flavourful Dadh ka Anda cooked with authentic dhaba spices",
+    },
+    {
+      label: "Homemade Paneer",
+      context:
+        "fresh, soft homemade (ghar ka bana hua) paneer prepared in-house",
+    },
+    {
+      label: "Amul Butter",
+      context:
+        "pure Amul Butter cooking that gives genuine richness and clean taste across the menu",
     },
   ],
 };
@@ -749,7 +777,7 @@ END:VCARD`;
               <p className="lazzat-intro-brand">{CLIENT_CONFIG.businessName}</p>
               <div className="lazzat-intro-pill">
                 <span className="lazzat-pill-dot"></span>
-                <span>BIRYANI • KAFSA • SAOJI • OPEN 24 HOURS</span>
+                <span>BIRYANI • GAVRANI SAOJI • BHAKRI • OPEN 24 HOURS</span>
               </div>
             </div>
           </div>
@@ -1231,7 +1259,7 @@ END:VCARD`;
             <h2 className="gallery-title">Explore Our Biryani & Saoji</h2>
 
             <p className="gallery-subtitle">
-              Kafsa Biryani, Gavrani Saoji, Mutton Handi, Tandoor & Family Dining
+              Mutton & Chicken Biryani, Gavrani Saoji, Jawari Bhakri, Patwadi & Khakas Paneer
             </p>
           </div>
 
@@ -1920,7 +1948,7 @@ END:VCARD`;
           flex-wrap: wrap;
           justify-content: center;
           align-items: center;
-          gap: 6px 6.5px;
+          gap: 4.5px 5px;
           margin: 0 auto 7px;
           padding: 0 2px;
           box-sizing: border-box;
@@ -1933,14 +1961,15 @@ END:VCARD`;
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          gap: 3.5px;
+          gap: 3px;
           border-radius: 999px;
-          padding: 4.5px 10px;
+          padding: 3.5px 8px;
           font-family: inherit;
-          font-size: 10px;
+          font-size: 9.2px;
           font-weight: 600;
-          line-height: 1.25;
+          line-height: 1.2;
           letter-spacing: 0.1px;
+          white-space: nowrap;
 
           background: linear-gradient(
             180deg,
